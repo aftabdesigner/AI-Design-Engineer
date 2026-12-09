@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PageTransition } from '@/components/layout/PageTransition';
 import Image from 'next/image';
 import { Experience } from '@/components/sections/Experience';
 import { Skills } from '@/components/sections/Skills';
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
+    <PageTransition>
     <div className="page-x pt-12 sm:pt-16">
       <div className="grid gap-10 md:grid-cols-[1fr_18rem] md:items-start">
         <div>
@@ -58,5 +60,6 @@ export default function AboutPage() {
         </div>
       </section>
     </div>
+    </PageTransition>
   );
 }

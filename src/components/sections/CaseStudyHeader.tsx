@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { CoverFrame } from '@/components/ui/CoverFrame';
 import { Icon } from '@/components/ui/Icon';
 import type { WorkEntry } from '@/types/work';
 
@@ -55,9 +56,9 @@ export function CaseStudyHeader({ work }: { work: WorkEntry }) {
         </div>
       )}
 
-      <div className="relative mt-10 aspect-[4/3] overflow-hidden rounded-lg border border-border bg-surface-sunk">
+      <CoverFrame slug={work.slug} className="mt-10">
         <Image src={work.cover.src} alt={work.cover.alt} fill preload sizes="(min-width: 1200px) 1152px, 100vw" className="object-cover" />
-      </div>
+      </CoverFrame>
     </header>
   );
 }

@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { WorkEntry } from '@/types/work';
+import { CoverFrame } from './CoverFrame';
 import { Icon } from './Icon';
 
 type Props = {
@@ -21,7 +22,7 @@ export function CaseStudyCard({ work, preload = false, headingLevel: Heading = '
 
   return (
     <article className="group relative flex flex-col rounded-lg outline-offset-6 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-accent">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-border bg-surface-sunk">
+      <CoverFrame slug={work.slug}>
         <Image
           src={work.cover.src}
           alt={work.cover.alt}
@@ -30,7 +31,7 @@ export function CaseStudyCard({ work, preload = false, headingLevel: Heading = '
           preload={preload}
           className="object-cover transition-transform transition-base group-hover:scale-[1.015]"
         />
-      </div>
+      </CoverFrame>
 
       <div className="mt-4 flex items-start justify-between gap-4">
         <div className="min-w-0">
@@ -38,6 +39,7 @@ export function CaseStudyCard({ work, preload = false, headingLevel: Heading = '
           <Heading className="mt-1.5 text-h3 font-semibold text-fg">
             <Link
               href={`/work/${work.slug}`}
+              transitionTypes={['nav-forward']}
               className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
             >
               {work.title}

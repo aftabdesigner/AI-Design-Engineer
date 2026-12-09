@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PageTransition } from '@/components/layout/PageTransition';
 import { CaseStudyCard } from '@/components/ui/CaseStudyCard';
 import { getAllWork } from '@/lib/work';
 
@@ -11,6 +12,7 @@ export default async function WorkPage() {
   const work = await getAllWork();
 
   return (
+    <PageTransition>
     <div className="page-x pt-14 sm:pt-20">
       <h1 className="text-h1 font-semibold text-fg">Work</h1>
       <p className="mt-4 max-w-[58ch] text-body-lg text-fg-muted">
@@ -25,5 +27,6 @@ export default async function WorkPage() {
         ))}
       </ul>
     </div>
+    </PageTransition>
   );
 }

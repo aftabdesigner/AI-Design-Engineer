@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { PageTransition } from '@/components/layout/PageTransition';
 import { CaseStudyHeader } from '@/components/sections/CaseStudyHeader';
 import { Icon } from '@/components/ui/Icon';
 import { getAllWork, loadWork } from '@/lib/work';
@@ -30,6 +31,7 @@ export default async function CaseStudyPage({ params }: Props) {
   const next = all[(index + 1) % all.length];
 
   return (
+    <PageTransition>
     <article className="page-x pt-12 sm:pt-16">
       <CaseStudyHeader work={meta} />
 
@@ -39,7 +41,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
       {next && next.slug !== slug && (
         <nav aria-label="Next case study" className="mt-20 border-t border-border pt-6">
-          <Link href={`/work/${next.slug}`} className="group flex items-center justify-between gap-4">
+          <Link href={`/work/${next.slug}`} transitionTypes={['nav-forward']} className="group flex items-center justify-between gap-4">
             <span>
               <span className="block font-mono text-micro uppercase tracking-wide text-fg-subtle">Next case study</span>
               <span className="mt-1 block text-h2 font-semibold text-fg group-hover:text-accent">{next.title}</span>
@@ -49,5 +51,6 @@ export default async function CaseStudyPage({ params }: Props) {
         </nav>
       )}
     </article>
+    </PageTransition>
   );
 }

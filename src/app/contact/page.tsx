@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PageTransition } from '@/components/layout/PageTransition';
 import { ContactForm } from '@/components/sections/ContactForm';
 import { site } from '@/lib/site';
 
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
+    <PageTransition>
     <div className="page-x grid gap-12 pt-12 sm:pt-16 md:grid-cols-[1fr_1.2fr]">
       <div>
         <h1 className="text-h1 font-semibold text-fg">Contact</h1>
@@ -36,5 +38,6 @@ export default function ContactPage() {
       </div>
       <ContactForm />
     </div>
+    </PageTransition>
   );
 }
