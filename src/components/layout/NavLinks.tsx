@@ -12,6 +12,20 @@ export function NavLinks() {
     <ul className="flex items-center">
       {nav.map((item) => {
         const current = pathname === item.href || pathname.startsWith(`${item.href}/`);
+        // Contact is the page's call to action, so it reads as a button, not a link.
+        if (item.href === '/contact') {
+          return (
+            <li key={item.href} className="ml-1.5">
+              <Link
+                href={item.href}
+                aria-current={current ? 'page' : undefined}
+                className="inline-flex h-9 items-center rounded-full bg-fg px-4 text-small font-medium text-bg transition-[opacity,transform] transition-quick hover:opacity-85 active:scale-[0.97] aria-[current=page]:bg-accent aria-[current=page]:text-accent-fg"
+              >
+                {item.label}
+              </Link>
+            </li>
+          );
+        }
         return (
           <li key={item.href}>
             <Link

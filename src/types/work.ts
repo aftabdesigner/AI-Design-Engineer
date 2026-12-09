@@ -11,6 +11,11 @@ export type WorkMeta = {
   title: string;
   /** One sentence: what the product is and what the design solved. */
   summary: string;
+  /**
+   * The card title: what the work achieved, in a few words, with the app name shown under it.
+   * Same honesty rule as outcome: only facts the case study backs up.
+   */
+  headline?: string;
   year: number;
   platform: 'Android' | 'iOS' | 'iOS & Android' | 'Web';
   role: string;
