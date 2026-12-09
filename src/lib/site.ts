@@ -1,6 +1,8 @@
 /** Site-wide facts. Every number here must be verifiable — see the source notes. */
 export const site = {
   name: 'Aftab Ahmad',
+  firstName: 'Aftab',
+  lastName: 'Ahmad',
   title: 'AI Design Engineer',
   location: 'Lahore, Pakistan',
   timezone: 'UTC+5',
@@ -14,11 +16,11 @@ export const site = {
   ],
   proof: [
     // Sum of public Google Play listings for apps I designed, checked Nov 3, 2026.
-    { value: '11M+', label: 'Google Play downloads' },
+    { value: '11M+', label: 'Play Store downloads' },
     // Résumé scope: apps designed or contributed to at Terafort and before.
-    { value: '65+', label: 'mobile apps designed' },
+    { value: '65+', label: 'apps designed' },
     // Sep 2017 → today.
-    { value: '6+', label: 'years in product design' },
+    { value: '6+', label: 'years designing' },
   ],
 } as const;
 

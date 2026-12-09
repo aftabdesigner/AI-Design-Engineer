@@ -8,7 +8,7 @@ export const contentType = 'image/png';
 export default function Image() {
   return renderOg({
     eyebrow: `${site.title} · ${site.location}`,
-    title: 'I design mobile and AI products, then build them in code.',
+    title: 'I design it. I build it.',
     detail: '11M+ Google Play downloads · 65+ apps designed',
   });
 }
