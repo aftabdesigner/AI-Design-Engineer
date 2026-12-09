@@ -16,15 +16,27 @@ npm run build
 
 ```
 src/
-  app/                  routes (home, /work, /work/[slug])
-  components/ui/        primitives: ButtonLink, CaseStudyCard, Icon
+  app/                  routes: /, /work, /work/[slug], /about, /contact, api/contact,
+                        sitemap, robots, Open Graph images, 404
+  components/ui/        primitives: ButtonLink, CaseStudyCard, Icon, SectionHeading
   components/layout/    Header, Footer, theme script + toggle
-  components/sections/  Hero, FeaturedWork
+  components/sections/  Hero, FeaturedWork, CaseStudyHeader, Experience, Skills, ContactForm
+  components/mdx/       blocks usable inside case studies: Glance, Decision, Screens,
+                        Figure, Solved, Prototype
   content/work/         one MDX file per case study
-  lib/                  content loader, site facts
-  types/                shared types (WorkMeta, MDX module typing)
+  content/about.ts      bio, experience, skills, education
+  lib/                  content loader, contact validation, OG renderer, site facts
+  types/                shared types (WorkMeta, About, MDX module typing)
   styles/               tokens.css (all raw values) + globals.css (Tailwind mapping)
 ```
+
+## Contact form
+
+`/api/contact` validates input on the server (shared rules in `src/lib/contact.ts`), rejects cross-site posts, rate-limits per IP, drops honeypot submissions, then sends through [Resend](https://resend.com). Set `RESEND_API_KEY` and `CONTACT_TO_EMAIL` in Vercel (see `.env.example`); without them the route returns 503 and the form shows the email address instead.
+
+## Deploy
+
+Import the repo in Vercel, set the environment variables from `.env.example` (with `NEXT_PUBLIC_SITE_URL` as the production URL), and deploy. No other configuration is needed.
 
 ## Design tokens
 
