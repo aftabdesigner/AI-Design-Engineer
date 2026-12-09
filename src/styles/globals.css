@@ -25,6 +25,9 @@
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
   --text-*: initial;
+  --text-hero: var(--fs-hero);
+  --text-hero--line-height: 0.95;
+  --text-hero--letter-spacing: -0.045em;
   --text-display: var(--fs-display);
   --text-display--line-height: 1.04;
   --text-display--letter-spacing: -0.035em;
@@ -98,4 +101,11 @@
 @utility transition-base {
   transition-duration: var(--dur-base);
   transition-timing-function: var(--motion-ease);
+}
+
+/* Lets the playground's storage ring animate smoothly between values. */
+@property --pg-used {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 52%;
 }

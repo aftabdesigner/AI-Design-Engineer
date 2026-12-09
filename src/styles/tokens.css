@@ -61,9 +61,41 @@
   --c-positive: #6cc58b;
 }
 
+/*
+ * Live playground (homepage). A self-contained mini theme for the rebuilt
+ * Phone Cleaner screen, switched by data-pg-theme, independent of the site theme.
+ */
+:root {
+  --fs-hero: clamp(2.75rem, 1.4rem + 5.4vw, 5.75rem);
+  --dur-slow: 520ms;
+
+  --swatch-blue: #1a6cfc; /* Phone Cleaner brand */
+  --swatch-ember: #e0560f;
+  --swatch-mint: #0f9d74;
+  --swatch-rose: #d92d5b;
+}
+
+.pg {
+  --pg-bg: #eef2fa;
+  --pg-surface: #ffffff;
+  --pg-fg: #0f1729;
+  --pg-muted: #5f6b82;
+  --pg-border: #dfe5f0;
+  --pg-on-accent: #ffffff;
+}
+
+.pg[data-pg-theme='dark'] {
+  --pg-bg: #0b1020;
+  --pg-surface: #151b2e;
+  --pg-fg: #e8ecf6;
+  --pg-muted: #8f99b0;
+  --pg-border: #263049;
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root {
     --dur-fast: 0ms;
     --dur-base: 0ms;
+    --dur-slow: 0ms;
   }
 }
