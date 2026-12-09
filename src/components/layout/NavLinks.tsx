@@ -4,44 +4,45 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { nav } from '@/lib/site';
 
-/** Main nav with the current section marked (aria-current + an accent underline). */
+export function isCurrent(pathname: string, href: string) {
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+/**
+ * Desktop links. The accent underline is one named element, so during a page
+ * transition the browser slides it from the old link to the new one.
+ */
 export function NavLinks() {
   const pathname = usePathname();
 
   return (
     <ul className="flex items-center">
-      {nav.map((item) => {
-        const current = pathname === item.href || pathname.startsWith(`${item.href}/`);
-        // Contact is the page's call to action, so it reads as a button, not a link.
-        if (item.href === '/contact') {
+      {nav
+        .filter((item) => item.href !== '/contact')
+        .map((item) => {
+          const current = isCurrent(pathname, item.href);
           return (
-            <li key={item.href} className="ml-1.5">
+            <li key={item.href}>
               <Link
                 href={item.href}
                 aria-current={current ? 'page' : undefined}
-                className="inline-flex h-9 items-center rounded-full bg-fg px-4 text-small font-medium text-bg transition-[opacity,transform] transition-quick hover:opacity-85 active:scale-[0.97] aria-[current=page]:bg-accent aria-[current=page]:text-accent-fg"
+                className="roll relative inline-flex h-10 items-center px-3 text-small text-fg-muted transition-colors transition-quick hover:text-fg aria-[current=page]:text-fg"
               >
-                {item.label}
+                {/* Hover: the label rolls up and a copy (its text-shadow) rolls in under it. */}
+                <span className="roll-text">
+                  <span className="roll-inner">{item.label}</span>
+                </span>
+                {current && (
+                  <span
+                    aria-hidden="true"
+                    style={{ viewTransitionName: 'nav-active' }}
+                    className="absolute inset-x-3 bottom-1.5 h-0.5 rounded-full bg-accent"
+                  />
+                )}
               </Link>
             </li>
           );
-        }
-        return (
-          <li key={item.href}>
-            <Link
-              href={item.href}
-              aria-current={current ? 'page' : undefined}
-              className="relative inline-flex h-11 items-center px-2.5 text-small text-fg-muted transition-colors transition-quick hover:text-fg aria-[current=page]:text-fg sm:px-3"
-            >
-              {item.label}
-              <span
-                aria-hidden="true"
-                className={`absolute inset-x-2.5 bottom-2 h-px origin-left bg-accent transition-transform transition-base sm:inset-x-3 ${current ? 'scale-x-100' : 'scale-x-0'}`}
-              />
-            </Link>
-          </li>
-        );
-      })}
+        })}
     </ul>
   );
 }

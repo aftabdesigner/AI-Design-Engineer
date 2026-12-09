@@ -265,3 +265,149 @@
     transform: scale(220);
   }
 }
+/* ───────────── Loading screen (first page of a visit; see ThemeScript) ───────────── */
+.loader {
+  display: none;
+}
+html[data-loading] {
+  overflow: hidden;
+}
+html[data-loading] .loader {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(var(--page-gutter) + 0.5rem) var(--page-gutter);
+  background: var(--c-fg);
+  color: var(--c-bg);
+}
+.loader[data-leaving] {
+  animation: loader-exit 700ms var(--motion-ease) forwards;
+}
+@keyframes loader-exit {
+  to {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+/* Hold the hero entrance until the screen starts to leave, so it plays in view. */
+html[data-loading='1'] .rise,
+html[data-loading='1'] .dot-pop {
+  animation-play-state: paused;
+}
+.mono-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: mono-draw 1100ms var(--motion-ease) 150ms forwards;
+}
+@keyframes mono-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ───────────── Header ───────────── */
+.site-header {
+  transition: translate var(--dur-base) var(--motion-ease);
+}
+.site-header[data-hidden]:not(:focus-within) {
+  translate: 0 -120%;
+}
+::view-transition-group(nav-active) {
+  z-index: 101;
+  animation-duration: var(--dur-slow);
+  animation-timing-function: var(--motion-ease);
+}
+
+/* Link hover: label rolls up, its shadow copy rolls in. */
+.roll-text {
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.4;
+}
+.roll-inner {
+  display: inline-block;
+  text-shadow: 0 1.4em currentColor;
+  transition: translate var(--dur-base) var(--motion-ease);
+}
+.roll:hover .roll-inner {
+  translate: 0 -1.4em;
+}
+
+/* Reading progress: a hairline that fills as you scroll. CSS scroll timeline, no JS. */
+.read-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  height: 2px;
+  background: var(--c-accent);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+@supports (animation-timeline: scroll()) {
+  .read-progress {
+    animation: read-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes read-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ───────────── Mobile menu (native <dialog>) ───────────── */
+.menu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--c-bg);
+  color: var(--c-fg);
+}
+.menu::backdrop {
+  background: transparent;
+}
+html:has(.menu[open]) {
+  overflow: hidden;
+}
+.menu[open] {
+  animation: menu-open var(--dur-slow) var(--motion-ease) both;
+}
+.menu[data-closing] {
+  animation: menu-close var(--dur-base) var(--motion-ease) both;
+}
+@keyframes menu-open {
+  from {
+    clip-path: circle(0% at calc(100% - 3.5rem) 2.6rem);
+  }
+  to {
+    clip-path: circle(150% at calc(100% - 3.5rem) 2.6rem);
+  }
+}
+@keyframes menu-close {
+  from {
+    clip-path: circle(150% at calc(100% - 3.5rem) 2.6rem);
+  }
+  to {
+    clip-path: circle(0% at calc(100% - 3.5rem) 2.6rem);
+  }
+}
+.menu[open] .menu-link {
+  animation: menu-link var(--dur-slow) var(--motion-ease) both;
+  animation-delay: calc(120ms + var(--i, 0) * 60ms);
+}
+@keyframes menu-link {
+  from {
+    transform: translateY(100%);
+  }
+}
+.menu[open] .menu-foot {
+  animation: fade var(--dur-slow) ease-out 360ms both;
+}
