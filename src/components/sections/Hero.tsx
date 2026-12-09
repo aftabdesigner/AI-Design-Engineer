@@ -8,19 +8,23 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="page-x grid gap-12 pt-10 pb-14 sm:pt-14 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-16"
+      className="hero-scene page-x grid gap-12 pt-10 pb-14 sm:pt-14 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-16"
     >
-      <div>
+      <div className="hero-copy">
         <Availability className="mb-6" />
         {/* Each line rises out of its own mask once on load (≈0.5s, zero with reduced motion). */}
         <h1 id="hero-title" className="text-hero font-semibold text-fg">
           <span className="block overflow-hidden pb-[0.06em]">
             <span className="rise">{site.firstName}</span>
           </span>{' '}
-          <span className="block overflow-hidden pb-[0.06em]">
-            <span className="rise [animation-delay:70ms]">
-              {site.lastName}
-              <span className="text-accent">.</span>
+          <span className="flex items-baseline">
+            <span className="block overflow-hidden pb-[0.06em]">
+              <span className="rise [animation-delay:70ms]">{site.lastName}</span>
+            </span>
+            {/* The full stop is the signature: outside the mask so it can grow past the line on scroll. */}
+            <span className="dot-pop relative text-transparent">
+              .
+              <span aria-hidden="true" className="dot-fill absolute bottom-[0.12em] left-[0.04em] size-[0.15em] rounded-full bg-accent" />
             </span>
           </span>
         </h1>

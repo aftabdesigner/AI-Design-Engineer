@@ -213,3 +213,55 @@
     transform: translateY(24px);
   }
 }
+/* Signature moment: the ember full stop after the name.
+ * It pops in after the name rises, then, as the hero scrolls away, grows until the
+ * hero is ember: the intro ends with a full stop. One transform on one element,
+ * driven by the hero's own view timeline: no JS, no scroll-jacking. */
+.hero-scene {
+  view-timeline: --hero block;
+  overflow: clip;
+}
+/* Below lg the playground stacks under the copy, so the fill is kept to the copy block
+ * (the nearest --hero wins) and never covers the playground. */
+@media (width < 64rem) {
+  .hero-copy {
+    view-timeline: --hero block;
+    overflow: clip;
+    border-radius: var(--r-lg);
+  }
+}
+.dot-pop {
+  display: inline-block;
+  animation: dot-pop var(--dur-slow) var(--motion-ease) 320ms both;
+}
+@keyframes dot-pop {
+  from {
+    transform: scale(0);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .dot-fill {
+      will-change: transform;
+      pointer-events: none;
+      animation: dot-fill linear both;
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 100%;
+    }
+    /* Phones: the copy block leaves fast under the header, so finish the fill sooner. */
+    @media (width < 64rem) {
+      .dot-fill {
+        animation-range: exit 0% exit 55%;
+      }
+    }
+  }
+}
+@keyframes dot-fill {
+  0%,
+  30% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(220);
+  }
+}
