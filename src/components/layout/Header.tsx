@@ -1,13 +1,15 @@
 import Link from 'next/link';
 import { nav, site } from '@/lib/site';
+import { Monogram } from '@/components/ui/Monogram';
 import { ThemeToggle } from './ThemeToggle';
 
 export function Header() {
   return (
     <header className="border-b border-border">
       <div className="page-x flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="text-small font-semibold tracking-tight text-fg">
-          {site.name}
+        <Link href="/" aria-label={`${site.name}, home`} className="flex h-11 items-center gap-2.5 text-fg">
+          <Monogram />
+          <span className="hidden text-small font-semibold tracking-tight sm:inline">{site.name}</span>
         </Link>
         <nav aria-label="Main" className="flex items-center">
           <ul className="flex items-center">
