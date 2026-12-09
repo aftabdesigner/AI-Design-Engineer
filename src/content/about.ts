@@ -1,8 +1,8 @@
 import type { Experience, SkillGroup } from '@/types/about';
 
 export const intro = [
-  'I’m a product designer from Lahore who has spent six years designing mobile apps, most of them at Terafort, where I grew from Associate UI/UX Designer to Lead Designer.',
-  'Over the last year I moved past the handoff. I prototype interactions in code, review what ships against the design, and built this site myself in Next.js and TypeScript with AI coding tools. I’m working toward design engineering roles where one person owns the experience from the first sketch to production.',
+  'Six years designing mobile apps. Lead Designer at Terafort.',
+  'Now I take designs past the handoff and into code. This site is one of them.',
 ];
 
 export const experience: Experience[] = [

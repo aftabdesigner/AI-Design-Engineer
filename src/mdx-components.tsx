@@ -2,6 +2,7 @@ import type { MDXComponents } from 'mdx/types';
 import { Decision } from '@/components/mdx/Decision';
 import { Figure } from '@/components/mdx/Figure';
 import { Glance } from '@/components/mdx/Glance';
+import { More } from '@/components/mdx/More';
 import { Prototype } from '@/components/mdx/Prototype';
 import { Screens } from '@/components/mdx/Screens';
 import { Solved } from '@/components/mdx/Solved';
@@ -17,6 +18,7 @@ const components: MDXComponents = {
   Decision,
   Figure,
   Glance,
+  More,
   Prototype,
   Screens,
   Solved,

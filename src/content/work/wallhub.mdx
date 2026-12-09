@@ -23,47 +23,6 @@ export const meta = {
   outcome="A dark, art-first app, live on Google Play with 5M+ downloads, a 4.3★ rating and 28% day-3 retention."
 />
 
-## Overview
-
-WallHub is an Android wallpaper app with live, image, parallax and fluid wallpapers, charging animations, 24 Hours wallpapers that change with the time of day, and an AI Creator. I designed the whole app, from onboarding to setting a wallpaper.
-
-## The problem
-
-In most wallpaper apps the artwork is buried under ads, banners and tiny thumbnails, and the preview never shows how it will really look on your phone. WallHub also had a lot to offer, from live wallpapers to AI, and all of it had to fit without crowding the art.
-
-**Goals:**
-
-- The wallpapers, not the buttons or ads, fill the screen
-- People see how a wallpaper looks on their phone before setting it
-- Many kinds of wallpaper in one app, without it feeling crowded
-
-## Process
-
-1. **Look at the category.** The popular wallpaper apps all had small thumbnails, banners between rows, and a preview that looks nothing like your phone.
-2. **Art first.** One rule for every screen: the wallpapers are the product, so the interface stays dark and quiet, and orange is used only for what you can tap.
-3. **Organise by type.** Three bottom tabs (Wallpapers, AI Creator, Settings) and top tabs for Live, Image, Parallax, Fluid and Charging Animations. Popular collections show how many wallpapers each holds.
-4. **Show it like your phone.** Every card is the shape of a phone screen, and the preview puts the lock-screen clock and date on top.
-5. **Design 24 Hours.** One scene in four lights that changes with the time of day, shown side by side so the idea is clear before you tap.
-6. **Onboarding and AI Creator.** Four onboarding screens, each showing one kind of wallpaper, and an AI Creator with trending styles.
-
-## Key decisions
-
-<Decision title="Phone-shaped cards" why="A wallpaper is chosen by how it looks on the phone. Square thumbnails crop it, so people pick one and are surprised when it’s set.">
-Every wallpaper in every grid is shown in the tall shape of a phone screen, edge to edge.
-</Decision>
-
-<Decision title="The lock-screen clock in the preview" why="A busy image can make the clock hard to read. Seeing it in place answers the one question people have before setting it.">
-The preview shows the time and date on top of the wallpaper, and you swipe sideways to the next one. A full-screen view shows it exactly as it will look.
-</Decision>
-
-<Decision title="Show the 24 Hours idea, don’t explain it" why="A wallpaper that changes with the time of day is new to most people. Four versions next to each other explain it in a second, with no text needed.">
-The 24 Hours list shows each scene at 06:00, 12:00, 18:00 and 00:00 side by side.
-</Decision>
-
-<Decision title="Set it in one step" why="The moment someone decides they like a wallpaper is the moment to let them use it.">
-After download, one dialog asks: Home screen, Lock screen, or both.
-</Decision>
-
 ## Final screens
 
 <Screens
@@ -101,6 +60,49 @@ Tabs for each wallpaper type, collections with their size, and 24 Hours scenes s
 >
 Preview with the real clock, set it in one dialog, or create something new with AI.
 </Screens>
+
+## Overview
+
+WallHub is an Android wallpaper app with live, image, parallax and fluid wallpapers, charging animations, 24 Hours wallpapers that change with the time of day, and an AI Creator. I designed the whole app, from onboarding to setting a wallpaper.
+
+## The problem
+
+In most wallpaper apps the artwork is buried under ads, banners and tiny thumbnails, and the preview never shows how it will really look on your phone. WallHub also had a lot to offer, from live wallpapers to AI, and all of it had to fit without crowding the art.
+
+**Goals:**
+
+- The wallpapers, not the buttons or ads, fill the screen
+- People see how a wallpaper looks on their phone before setting it
+- Many kinds of wallpaper in one app, without it feeling crowded
+
+<More label="Read the full process">
+
+1. **Look at the category.** The popular wallpaper apps all had small thumbnails, banners between rows, and a preview that looks nothing like your phone.
+2. **Art first.** One rule for every screen: the wallpapers are the product, so the interface stays dark and quiet, and orange is used only for what you can tap.
+3. **Organise by type.** Three bottom tabs (Wallpapers, AI Creator, Settings) and top tabs for Live, Image, Parallax, Fluid and Charging Animations. Popular collections show how many wallpapers each holds.
+4. **Show it like your phone.** Every card is the shape of a phone screen, and the preview puts the lock-screen clock and date on top.
+5. **Design 24 Hours.** One scene in four lights that changes with the time of day, shown side by side so the idea is clear before you tap.
+6. **Onboarding and AI Creator.** Four onboarding screens, each showing one kind of wallpaper, and an AI Creator with trending styles.
+
+</More>
+
+## Key decisions
+
+<Decision title="Phone-shaped cards" why="A wallpaper is chosen by how it looks on the phone. Square thumbnails crop it, so people pick one and are surprised when it’s set.">
+Every wallpaper in every grid is shown in the tall shape of a phone screen, edge to edge.
+</Decision>
+
+<Decision title="The lock-screen clock in the preview" why="A busy image can make the clock hard to read. Seeing it in place answers the one question people have before setting it.">
+The preview shows the time and date on top of the wallpaper, and you swipe sideways to the next one. A full-screen view shows it exactly as it will look.
+</Decision>
+
+<Decision title="Show the 24 Hours idea, don’t explain it" why="A wallpaper that changes with the time of day is new to most people. Four versions next to each other explain it in a second, with no text needed.">
+The 24 Hours list shows each scene at 06:00, 12:00, 18:00 and 00:00 side by side.
+</Decision>
+
+<Decision title="Set it in one step" why="The moment someone decides they like a wallpaper is the moment to let them use it.">
+After download, one dialog asks: Home screen, Lock screen, or both.
+</Decision>
 
 ## How the design solves it
 

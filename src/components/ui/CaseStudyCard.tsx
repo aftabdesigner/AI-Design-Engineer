@@ -8,13 +8,15 @@ type Props = {
   /** Preload the cover — set only for the card that is the page's largest above-the-fold image. */
   preload?: boolean;
   headingLevel?: 'h2' | 'h3';
+  /** Off on the homepage, where the card is title + proof only. */
+  showSummary?: boolean;
 };
 
 /**
  * Whole-card link without nesting interactive elements: the title link's ::after
  * stretches over the card, and the card draws the focus ring via :has().
  */
-export function CaseStudyCard({ work, preload = false, headingLevel: Heading = 'h3' }: Props) {
+export function CaseStudyCard({ work, preload = false, headingLevel: Heading = 'h3', showSummary = true }: Props) {
   const meta = [work.year, work.platform, work.company].filter(Boolean).join(' · ');
 
   return (
@@ -41,7 +43,7 @@ export function CaseStudyCard({ work, preload = false, headingLevel: Heading = '
               {work.title}
             </Link>
           </Heading>
-          <p className="mt-1.5 text-body text-fg-muted">{work.summary}</p>
+          {showSummary && <p className="mt-1.5 text-body text-fg-muted">{work.summary}</p>}
         </div>
         <Icon
           name="arrow-right"

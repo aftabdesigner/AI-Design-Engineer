@@ -20,9 +20,9 @@ export function FeaturedWork({ work }: { work: WorkEntry[] }) {
       </div>
 
       <ul className="mt-8 grid gap-x-8 gap-y-14 md:grid-cols-2">
-        {work.map((w, i) => (
+        {work.map((w) => (
           <li key={w.slug}>
-            <CaseStudyCard work={w} preload={i === 0} />
+            <CaseStudyCard work={w} showSummary={false} />
           </li>
         ))}
       </ul>
