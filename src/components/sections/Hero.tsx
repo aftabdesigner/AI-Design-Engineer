@@ -1,4 +1,5 @@
 import { Playground } from '@/components/playground/Playground';
+import { Availability } from '@/components/ui/Availability';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { Icon } from '@/components/ui/Icon';
 import { site } from '@/lib/site';
@@ -10,6 +11,7 @@ export function Hero() {
       className="page-x grid gap-12 pt-10 pb-14 sm:pt-14 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-16"
     >
       <div>
+        <Availability className="mb-6" />
         {/* Each line rises out of its own mask once on load (≈0.5s, zero with reduced motion). */}
         <h1 id="hero-title" className="text-hero font-semibold text-fg">
           <span className="block overflow-hidden pb-[0.06em]">

@@ -6,6 +6,7 @@ export const site = {
   title: 'AI Design Engineer',
   location: 'Lahore, Pakistan',
   timezone: 'UTC+5',
+  availability: 'Open to remote roles',
   email: 'Aftabahmad.uiux@gmail.com',
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(/\/$/, ''),
   /** Public repo of this site. Leave empty until the repo is public; the link stays hidden. */

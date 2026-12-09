@@ -3,6 +3,7 @@ import { PageTransition } from '@/components/layout/PageTransition';
 import Image from 'next/image';
 import { Experience } from '@/components/sections/Experience';
 import { Skills } from '@/components/sections/Skills';
+import { Availability } from '@/components/ui/Availability';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { education, experience, intro, languages, skills } from '@/content/about';
@@ -20,6 +21,7 @@ export default function AboutPage() {
       <div className="grid gap-10 md:grid-cols-[1fr_18rem] md:items-start">
         <div>
           <h1 className="text-h1 font-semibold text-fg">About</h1>
+          <Availability className="mt-4" />
           {intro.map((p) => (
             <p key={p} className="mt-5 max-w-[60ch] text-body-lg text-fg-muted">
               {p}
