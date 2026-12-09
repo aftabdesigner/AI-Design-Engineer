@@ -99,3 +99,27 @@
     --dur-slow: 0ms;
   }
 }
+
+/* Print (the CV page): always the light palette on white paper, whatever theme is on screen. */
+@media print {
+  :root,
+  :root[data-theme='dark'] {
+    color-scheme: light;
+    --c-bg: #ffffff;
+    --c-surface: #ffffff;
+    --c-surface-sunk: #f1f0ea;
+    --c-fg: #17160f;
+    --c-fg-muted: #3f3d36;
+    --c-fg-subtle: #5f5d55;
+    --c-border: #dddbd2;
+    --c-border-strong: #cfccc0;
+    --c-accent: #b93d0c;
+    --c-accent-fg: #ffffff;
+    --c-positive: #2f7d4a;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 14mm 16mm;
+}

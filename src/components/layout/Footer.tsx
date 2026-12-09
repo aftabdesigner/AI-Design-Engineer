@@ -4,7 +4,7 @@ import { site } from '@/lib/site';
 
 export function Footer() {
   return (
-    <footer className="mt-24 border-t border-border">
+    <footer className="mt-24 border-t border-border print:hidden">
       <div className="page-x py-16">
         <p className="font-mono text-micro uppercase tracking-wide text-fg-subtle">Next project</p>
         <Link
@@ -27,6 +27,11 @@ export function Footer() {
               </a>
             </li>
           ))}
+          <li>
+            <Link href="/cv" className="transition-colors transition-quick hover:text-fg">
+              CV
+            </Link>
+          </li>
           <li>
             <a href={`mailto:${site.email}`} className="transition-colors transition-quick hover:text-fg">
               Email
