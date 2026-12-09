@@ -14,6 +14,9 @@ export const metadata: Metadata = {
   title: { default: `${site.name} — ${site.title}`, template: `%s — ${site.name}` },
   description:
     'AI Design Engineer in Lahore. Lead Designer at Terafort with 65+ mobile apps and 11M+ Google Play downloads, designing and building products in code.',
+  alternates: { canonical: '/' },
+  openGraph: { type: 'website', siteName: site.name, locale: 'en_US' },
+  twitter: { card: 'summary_large_image' },
 };
 
 export const viewport: Viewport = {
@@ -26,10 +29,8 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
-      <head>
-        <ThemeScript />
-      </head>
       <body className="flex min-h-dvh flex-col">
+        <ThemeScript />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-10 focus:rounded-md focus:bg-fg focus:px-4 focus:py-2 focus:text-bg"
