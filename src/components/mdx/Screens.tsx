@@ -9,7 +9,7 @@ type Props = { title: string; shots: Shot[]; children?: React.ReactNode };
  */
 export function Screens({ title, shots, children }: Props) {
   return (
-    <figure className="my-12">
+    <figure className="reveal my-12">
       <figcaption>
         <h3 className="text-h3 font-semibold text-fg">{title}</h3>
         {children && <div className="mt-2 max-w-[68ch] text-body text-fg-muted [&>p]:mb-0">{children}</div>}

@@ -7,7 +7,7 @@ export function Experience({ items }: { items: ExperienceItem[] }) {
       <SectionHeading id="experience-title">Experience</SectionHeading>
       <ol className="mt-8 space-y-10">
         {items.map((job) => (
-          <li key={`${job.company}-${job.period}`} className="grid gap-2 md:grid-cols-[12rem_1fr] md:gap-8">
+          <li key={`${job.company}-${job.period}`} className="reveal grid gap-2 md:grid-cols-[12rem_1fr] md:gap-8">
             <p className="font-mono text-micro uppercase tracking-wide text-fg-subtle md:pt-1.5">{job.period}</p>
             <div>
               <h3 className="text-h3 font-semibold text-fg">{job.role}</h3>

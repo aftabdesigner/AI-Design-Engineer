@@ -3,7 +3,7 @@ type Props = { items: { problem: string; solution: string }[] };
 /** Each part of the problem next to how the design answers it. */
 export function Solved({ items }: Props) {
   return (
-    <div className="my-10 overflow-hidden rounded-lg border border-border">
+    <div className="reveal my-10 overflow-hidden rounded-lg border border-border">
       <table className="w-full border-collapse text-left text-body">
         <thead className="bg-surface-sunk">
           <tr>

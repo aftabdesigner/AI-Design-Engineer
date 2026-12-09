@@ -11,7 +11,7 @@ type Props = {
 /** A design decision: what was done, why, and optionally a 4:3 image of it. */
 export function Decision({ title, why, image, children }: Props) {
   return (
-    <section className="my-10 border-t border-border pt-6">
+    <section className="reveal my-10 border-t border-border pt-6">
       <h3 className="text-h3 font-semibold text-fg">{title}</h3>
       <div className="mt-3 text-body-lg text-fg-muted [&>p]:mb-0">{children}</div>
       <p className="mt-4 border-l-2 border-accent pl-4 text-body text-fg">

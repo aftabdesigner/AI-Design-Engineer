@@ -10,14 +10,24 @@ export function Hero() {
       className="page-x grid gap-12 pt-10 pb-14 sm:pt-14 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-16"
     >
       <div>
+        {/* Each line rises out of its own mask once on load (≈0.5s, zero with reduced motion). */}
         <h1 id="hero-title" className="text-hero font-semibold text-fg">
-          {site.firstName}
-          <br />
-          {site.lastName}
-          <span className="text-accent">.</span>
+          <span className="block overflow-hidden pb-[0.06em]">
+            <span className="rise">{site.firstName}</span>
+          </span>{' '}
+          <span className="block overflow-hidden pb-[0.06em]">
+            <span className="rise [animation-delay:70ms]">
+              {site.lastName}
+              <span className="text-accent">.</span>
+            </span>
+          </span>
         </h1>
-        <p className="mt-6 text-h2 font-medium text-fg">{site.title}.</p>
-        <p className="mt-1 text-h2 text-fg-muted">I design it. I build it.</p>
+        <p className="mt-6 overflow-hidden text-h2 font-medium text-fg">
+          <span className="rise [animation-delay:140ms]">{site.title}.</span>
+        </p>
+        <p className="mt-1 overflow-hidden text-h2 text-fg-muted">
+          <span className="rise [animation-delay:190ms]">I design it. I build it.</span>
+        </p>
 
         <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-1 font-mono text-small text-fg-muted">
           {site.proof.map((p) => (

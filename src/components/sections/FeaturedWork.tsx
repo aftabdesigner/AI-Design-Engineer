@@ -21,7 +21,7 @@ export function FeaturedWork({ work }: { work: WorkEntry[] }) {
 
       <ul className="mt-8 grid gap-x-8 gap-y-14 md:grid-cols-2">
         {work.map((w) => (
-          <li key={w.slug}>
+          <li key={w.slug} className="reveal">
             <CaseStudyCard work={w} showSummary={false} />
           </li>
         ))}
