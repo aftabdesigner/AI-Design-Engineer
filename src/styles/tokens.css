@@ -1,0 +1,69 @@
+/*
+ * Design tokens — the only place raw colour values live.
+ * Components use semantic Tailwind utilities (bg-bg, text-fg-muted, border-border…)
+ * mapped in globals.css, never hex values.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Colour — warm neutral paper, ink, one signal accent */
+  --c-bg: #fafaf7;
+  --c-surface: #ffffff;
+  --c-surface-sunk: #f1f0ea;
+  --c-fg: #17160f;
+  --c-fg-muted: #57554c;
+  --c-fg-subtle: #75736a; /* 4.6:1 on bg */
+  --c-border: #e4e2d9;
+  --c-border-strong: #cfccc0;
+  --c-accent: #b93d0c; /* 5.6:1 on bg */
+  --c-accent-fg: #ffffff;
+  --c-positive: #2f7d4a;
+
+  /* Type scale — fluid between 375px and 1440px */
+  --fs-display: clamp(2.125rem, 1.6rem + 2.2vw, 3.5rem);
+  --fs-h1: clamp(1.875rem, 1.5rem + 1.6vw, 2.75rem);
+  --fs-h2: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  --fs-h3: 1.25rem;
+  --fs-body-lg: 1.125rem;
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-micro: 0.75rem;
+
+  /* Layout */
+  --page-max: 72rem;
+  --page-gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+
+  /* Shape */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+
+  /* Motion — short and functional; zeroed for reduced motion */
+  --motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --c-bg: #10100e;
+  --c-surface: #181816;
+  --c-surface-sunk: #0b0b0a;
+  --c-fg: #eceae3;
+  --c-fg-muted: #aeaba1;
+  --c-fg-subtle: #8f8c83;
+  --c-border: #2a2925;
+  --c-border-strong: #3d3c36;
+  --c-accent: #f08a4b;
+  --c-accent-fg: #17160f;
+  --c-positive: #6cc58b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+  }
+}
