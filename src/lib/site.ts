@@ -22,5 +22,8 @@ export const site = {
   ],
 } as const;
 
-/** About and Contact join the nav in Milestone 2, when their pages exist. */
-export const nav = [{ label: 'Work', href: '/work' }] as const;
+export const nav = [
+  { label: 'Work', href: '/work' },
+  { label: 'About', href: '/about' },
+  { label: 'Contact', href: '/contact' },
+] as const;
