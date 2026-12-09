@@ -4,6 +4,7 @@ import { useState, type CSSProperties } from 'react';
 import { accents, densities, initialState, radius, themes, type PlaygroundState } from './config';
 import { Range, Segmented, Swatches } from './Controls';
 import { PreviewScreen } from './PreviewScreen';
+import { TokenReadout } from './TokenReadout';
 
 /**
  * Homepage centrepiece: one of my real app screens, rebuilt as a coded component,
@@ -44,17 +45,14 @@ export function Playground() {
         <Range label="Radius" unit="px" {...radius} value={state.radius} onChange={set('radius')} />
         <Segmented legend="Density" name="pg-density" options={densities} value={state.density} onChange={set('density')} />
 
-        <div className="rounded-md bg-surface-sunk p-3 font-mono text-micro text-fg-muted" aria-live="polite">
-          <p>
-            <span className="text-fg-subtle">--accent:</span> var({accent.token});
-          </p>
-          <p>
-            <span className="text-fg-subtle">--radius:</span> {state.radius}px;
-          </p>
-          <p>
-            <span className="text-fg-subtle">--space:</span> {space}px;
-          </p>
-        </div>
+        <TokenReadout
+          tokens={[
+            { name: '--theme', value: state.theme },
+            { name: '--accent', value: `var(${accent.token})` },
+            { name: '--radius', value: `${state.radius}px` },
+            { name: '--space', value: `${space}px` },
+          ]}
+        />
 
         {changed && (
           <button
