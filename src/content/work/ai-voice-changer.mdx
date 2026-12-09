@@ -4,14 +4,76 @@ export const meta = {
   year: 2026,
   platform: 'Android',
   role: 'Product designer',
+  tools: ['Figma', 'After Effects'],
   cover: { src: '/work/ai-voice-changer.webp', alt: 'AI Voice Changer app screens on a phone' },
   outcome: { value: '5M+', label: 'downloads on Google Play' },
+  stats: [{ value: '5M+', label: 'Downloads', source: 'Google Play listing, Nov 2026' }],
+  store: 'https://play.google.com/store/apps/details?id=ai.voice.changer.app',
   order: 3,
   featured: true,
 };
 
-## At a glance
+<Glance
+  problem="Dozens of effects in one long list, and too many steps from recording to sharing."
+  did="I grouped the effects into visual categories, put recording, trying and sharing on one screen, and designed Text to Speech, Speech to Text and Prank Sounds as simple tools of their own."
+  outcome="Record, hear any effect with one tap and share it in a few taps. Live on Google Play with 5M+ downloads."
+/>
 
-Change your voice with AI effects, turn text into speech and speech into text, play prank sounds, and share it all in a few taps.
+## Overview
 
-{/* Full case study is ported in Milestone 2. */}
+AI Voice Changer turns a quick recording, or any audio from your gallery, into a robot, an alien, an animal or a movie-trailer voice, ready to send as audio or video. It also turns text into speech (with the same effects), speech into text, and plays prank sounds.
+
+## The problem
+
+There were dozens of effects in one long list, so people kept scrolling and never picked one. Going from recording to trying an effect to sharing it took too many steps. And four different tools had to live in one app without making it confusing.
+
+**Goals:**
+
+- People try effects instead of scrolling past them
+- Hearing an effect takes one tap
+- Recording to sharing happens without leaving the screen
+- Four tools in one app, each easy to find and quick to use
+
+## Process
+
+1. **Map the steps.** Every step from opening the app to sending a voice to a friend. The slowest one was choosing an effect from a long list.
+2. **Group the effects.** Dozens of effects became a few visual categories, like Robots, Characters and Movies, so people browse by mood instead of reading names.
+3. **Hear it right away.** Tapping an effect plays your own recording with it straight away. No separate apply step.
+4. **Record, try and share on one screen.** Recording, effects, trimming and sharing sit together.
+5. **Three more tools, one way of working.** Text to Speech uses the same effects and share flow as the voice changer, so people only learn it once.
+6. **Motion that shows sound.** Recording and playback animations show that the app is listening and what is playing.
+
+## Key decisions
+
+<Decision title="Categories instead of one long list" why="With dozens of effects in one list, people scrolled and never picked one. Fewer choices on screen means people actually try them.">
+Effects are grouped into a few categories with big, visual tiles.
+</Decision>
+
+<Decision title="Tap to hear, no apply button" why="Trying effects is the fun part of the app. Each extra tap between “which one?” and hearing it makes people try fewer of them.">
+Every effect plays your recording the moment you tap it.
+</Decision>
+
+<Decision title="One effects library for voice and text" why="People learn the effects once and use them everywhere. A second set for text would have doubled what they need to understand.">
+Text to Speech uses the same effects as the voice changer, and any audio from the gallery can get them too.
+</Decision>
+
+<Decision title="Share where people already talk" why="A funny voice is made to be sent to someone. Sharing is the end of the job, not an extra feature.">
+WhatsApp and the main social apps are one tap away, as audio or video.
+</Decision>
+
+## How the design solves it
+
+<Solved
+  items={[
+    { problem: 'Dozens of effects in one long list', solution: 'A few visual categories with big tiles, so people browse by mood.' },
+    { problem: 'Extra steps between choosing an effect and hearing it', solution: 'Tap an effect and your recording plays with it straight away.' },
+    { problem: 'Too many steps from recording to sharing', solution: 'Record, try, trim and share on one screen, with WhatsApp one tap away.' },
+    { problem: 'Effects only worked on a fresh recording', solution: 'Pick any audio from your gallery and apply the same effects.' },
+    { problem: 'Voiceovers and notes needed other apps', solution: 'Text to Speech with voice effects, and Speech to Text, in the same app.' },
+  ]}
+/>
+
+## What I learned
+
+- Showing fewer choices at once makes a big catalogue easier to explore.
+- In a fun app, getting to the fun part fast matters more than adding features.

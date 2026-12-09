@@ -5,18 +5,88 @@ export const meta = {
   platform: 'Android',
   role: 'Sole product designer',
   company: 'Terafort',
+  tools: ['Figma', 'FigJam', 'Claude', 'ChatGPT', 'LottieFiles'],
   cover: { src: '/work/phone-cleaner.webp', alt: 'Phone Cleaner app screens on a phone' },
   outcome: { value: '13', label: 'people tested the prototype' },
+  status: 'In development at Terafort',
   order: 1,
   featured: true,
 };
 
-## At a glance
+<Glance
+  problem="People don’t trust cleaner apps: scary warnings, a big Boost button and no idea what actually gets deleted."
+  did="I redesigned the whole journey on my own, from Splash to Home, in Free and Pro versions, and tested it with 13 people."
+  outcome="A calm flow that shows exactly what gets cleaned. Handed over and in development at Terafort."
+/>
 
-**Problem.** People don’t trust cleaner apps: scary warnings, a big Boost button and no idea what actually gets deleted.
+## Overview
 
-**What I did.** Redesigned the whole journey on my own, from Splash to Home, in Free and Pro versions, and tested it with 13 people.
+Phone Cleaner is one of Terafort’s Android utility apps. It finds junk files, big videos, duplicate photos and apps you never open. I redesigned the whole journey on my own, from the splash screen to the Home dashboard, working closely with a senior Android developer who built it.
 
-**Outcome.** A calm flow that shows exactly what gets cleaned. Handed over and in development at Terafort.
+## The problem
 
-{/* Full case study (findings, decisions, screens) is ported in Milestone 2. */}
+People don’t trust cleaner apps, and they have good reason not to. Most of them use scary warnings and a big “Boost” button, and nobody knows what actually gets deleted. On top of that, the app has a Free version with ads and a Pro version, and both had to feel honest and easy to use.
+
+**Goals agreed before designing:**
+
+- People know exactly what gets deleted before they tap Clean
+- One clear action per screen, without scary warnings or a pushy Boost button
+- Free and Pro both feel honest: ads never interrupt a clean
+
+## Process
+
+1. **Research.** I started with the top phone cleaner apps on Google Play. Most felt noisy and pushy, so I went the other way: a calm, minimal look with one clear button per screen.
+2. **Plan the flow.** I planned the journey screen by screen, from Splash through scan, clean and the Speed Up and Battery tasks, to Home. The senior Android developer told me early what was possible on Android, so the plan stayed realistic.
+3. **Iterate.** I revised each screen several times based on feedback. Scan Results, Task Results and Rate Us went through the most rounds.
+4. **Every state, every version.** Every state of each screen, the animations with a reduced-motion version, and separate Free and Pro versions, so the developer knew exactly where ads show and where they don’t.
+5. **Test with 13 people.** Before handover, 13 people at Terafort used a clickable prototype on a phone: 7 developers, a product manager, 2 senior managers and 3 designers. They went from Splash to a finished clean, the Speed Up and Battery tasks and a rating, while I watched where they slowed down.
+6. **What testing changed.** The developers confirmed the screens and animations were realistic to build. A few people weren’t sure the clean was safe for their photos, so I added a clear note on Scan Results.
+
+<Figure src="/work/phone-cleaner-1.webp" alt="Three Phone Cleaner screens: the splash screen, the Scan Junk Files onboarding step, and the Allow File Access permission dialog" caption="First launch: splash, onboarding and the file-access request." />
+
+<Prototype src="/prototypes/phone-cleaner/index.html" poster="/prototypes/phone-cleaner/background.webp" title="Phone Cleaner test prototype" />
+
+## What testing found
+
+- **The category is loud.** The top cleaners rely on red warnings and a big Boost button. That set the direction: calm and minimal.
+- **Android sets the limits.** Planning with the developer from the start kept every animation buildable.
+- **People worry about their photos.** That doubt stops people from tapping Clean, so it got its own note on Scan Results.
+
+## Key decisions
+
+<Decision title="Telling people their data is safe" why="People are scared a cleaner will delete something important, and in testing a few people weren’t sure their photos were safe. If they hesitate on that screen, they never tap Clean.">
+At the top of Scan Results there is a clear note: the clean doesn’t touch your photos, chats or personal files.
+</Decision>
+
+<Decision title="Encouraging 5 stars without pushing" why="It gently points people toward 5 stars, but they can still pick any rating they want.">
+On Rate Us, a tooltip sits on the 5th star, and its text changes as you tap each star.
+</Decision>
+
+<Figure src="/work/phone-cleaner-2.webp" alt="Phone Cleaner screens from the redesigned flow" />
+<Figure src="/work/phone-cleaner-3.webp" alt="Phone Cleaner screens from the redesigned flow" />
+<Figure src="/work/phone-cleaner-4.webp" alt="Phone Cleaner screens from the redesigned flow" />
+<Figure src="/work/phone-cleaner-5.webp" alt="Phone Cleaner screens from the redesigned flow" />
+
+## How the design solves it
+
+<Solved
+  items={[
+    { problem: 'Nobody knows what a cleaner actually deletes', solution: 'Scan Results are grouped with previews, and a clear note says photos, chats and personal files are never touched.' },
+    { problem: 'Scary warnings and a pushy Boost button', solution: 'A calm, minimal look with one clear action per screen, from Splash to Home.' },
+    { problem: 'Ads in the Free version can feel dishonest', solution: 'Separate Free and Pro designs, with ads placed so they never interrupt cleaning.' },
+    { problem: 'Designs that can’t be built as drawn', solution: 'Every state and animation planned with the Android developer, plus a reduced-motion version.' },
+  ]}
+/>
+
+## Status and what we’ll measure
+
+The app is in development at Terafort, so there are no live numbers yet. Once it ships, success is measured on:
+
+- How many people who start a scan go on to finish the clean
+- Whether the Play Store rating goes up after the new Rate Us screen
+- How many people finish the Speed Up and Battery tasks after their first clean
+
+## What I learned
+
+- Testing with colleagues still finds real problems: the photo-safety doubt only showed up when people used the prototype on a phone.
+- Bringing the developer in while planning the flow, not at handover, kept every screen buildable and saved rework.

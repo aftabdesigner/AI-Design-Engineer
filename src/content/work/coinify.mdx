@@ -4,13 +4,118 @@ export const meta = {
   year: 2026,
   platform: 'Android',
   role: 'Product designer',
+  tools: ['Figma', 'Illustrator'],
   cover: { src: '/work/coinify.webp', alt: 'Coinify Coin Scanner app screens on a phone' },
+  status: 'Numbers coming soon',
   order: 4,
   featured: true,
 };
 
-## At a glance
+<Glance
+  problem="People kept getting stuck on the first scan: bad photos led to wrong results, and they gave up."
+  did="I designed the whole app: onboarding, a guided camera, results, search and a collection in folders."
+  outcome="A scan that checks the photo first, results that lead with value, and a collection worth coming back to."
+/>
 
-Take a photo of a coin to find out what it is and what it might be worth, then keep track of your collection.
+## Overview
 
-{/* Full case study is ported in Milestone 2. */}
+Coinify recognises coins from a photo and shows what each one is, its grade and an estimated value. It also keeps your collection organised in folders, with the total value always in view. I designed the whole app, from onboarding and the camera to the results, search and collection.
+
+## The problem
+
+Collectors were digging through catalogues and forums. Beginners had no easy way to find out what a coin was, let alone what it was worth. And the app had the features, but people kept getting stuck on the very first scan.
+
+**Goals:**
+
+- People get a correct result on their very first scan
+- One screen answers “what is this coin, and what is it worth?”
+- A reason to come back after the first scan
+
+## Process
+
+1. **Find where people get stuck.** Before touching the UI, I went through the flow with the owner to see where a first-time user loses their way. The answer was the first scan: bad photos led to bad results, and people gave up.
+2. **Wireframe the whole journey.** Every screen in grey first, so we agreed on the flow before any colour or coin photos.
+3. **Fix the first scan.** The camera asks for one coin in a circle, front and back, and warns about low light before the photo, not after a wrong result.
+4. **Design the result.** It leads with “Match identified”, the estimated value and the grade. Name, country and metal follow, then the coin’s story and an AI assistant for questions.
+5. **Turn one scan into a collection.** Saving takes two taps. Folders, total value and sort & filter by value, material and rarity keep a growing collection easy to browse.
+6. **Brand and final UI.** Deep green, gold coin photography and a serif for headings give it the feel of a collector’s catalogue rather than a utility. Every state designed, including empty slots, pop-ups and the Pro upgrade.
+
+## Key decisions
+
+<Decision
+  title="Catch a bad photo before the scan"
+  why="A coin is identified and graded from small details on both sides. A dark or one-sided photo gives a wrong answer, so it’s better to fix the photo than to explain a bad result."
+  image={{ src: '/work/coinify-decision-1.webp', alt: 'Coinify camera with a circular guide for one coin and a low-light warning offering to turn on the flash' }}
+>
+The camera shows a circle and asks for one coin, front then back. When the room is too dark, a pop-up offers to turn on the flash, or to continue anyway.
+</Decision>
+
+<Decision title="The answer first, the details second" why="People open the app with one question: “what is this, and is it worth anything?” The history and details are there for collectors who want to read on.">
+While the app scans, a progress bar shows what it is doing. The result then leads with the estimated value and grade, with the coin’s name, country and metal right below.
+</Decision>
+
+<Decision
+  title="A collection that shows its value"
+  why="A single scan is a one-off. A growing collection with a number attached is a reason to open the app again and scan the next coin."
+  image={{ src: '/work/coinify-decision-3.webp', alt: 'Coinify collection folders, each showing its total value and number of coins' }}
+>
+Saved coins go into folders, and the collection and every folder show their total value and number of coins.
+</Decision>
+
+## Final screens
+
+<Screens
+  title="Scan a coin"
+  shots={[
+    { src: '/work/coinify/04-home.webp', alt: 'Coinify home with Identify by photo as the main action' },
+    { src: '/work/coinify/06-low-light.webp', alt: 'Low-light warning before the scan, offering to turn on the flash' },
+  ]}
+>
+Home has one main job: identify by photo. The camera checks the light before the scan, so a dark photo never turns into a wrong result.
+</Screens>
+
+<Screens
+  title="Save to your collection"
+  shots={[
+    { src: '/work/coinify/10-add-to-folder.webp', alt: 'Choosing a folder to add the identified coin to' },
+    { src: '/work/coinify/09-added.webp', alt: 'Confirmation that the coin was added to the collection' },
+    { src: '/work/coinify/13-folder.webp', alt: 'A folder of coins with its total value' },
+    { src: '/work/coinify/12-all-coins.webp', alt: 'Every saved coin in one gallery' },
+  ]}
+>
+Saving is two taps: pick a folder and done. Folders show total value and coin count on top.
+</Screens>
+
+<Screens
+  title="Search, recent scans & settings"
+  shots={[
+    { src: '/work/coinify/14-sort-filter.webp', alt: 'Sort and filter by value, material and rarity' },
+    { src: '/work/coinify/15-search.webp', alt: 'Search with popular searches and browsing by era' },
+    { src: '/work/coinify/16-recent-scans.webp', alt: 'Recent scans filtered by folder' },
+    { src: '/work/coinify/17-settings.webp', alt: 'Settings with the collection value in view' },
+  ]}
+>
+Search by name or voice, with browsing by era for when you don’t know the name yet.
+</Screens>
+
+## How the design solves it
+
+<Solved
+  items={[
+    { problem: 'People got stuck on the first scan', solution: 'A guided camera: one coin in the circle, front then back, with a low-light check before the scan.' },
+    { problem: 'No easy way to know what a coin is worth', solution: 'The result leads with estimated value, grade and name, with the coin’s story and an AI assistant below.' },
+    { problem: 'Collectors dug through catalogues and forums', solution: 'Search with popular searches and browsing by era, inside the app.' },
+    { problem: 'One scan, then nothing to come back for', solution: 'A collection in folders that shows its total value, with sort & filter.' },
+  ]}
+/>
+
+## What we’ll measure
+
+- How many first scans end in a result people save
+- How many people come back to scan a second coin
+- Play Store rating and reviews about accuracy
+
+## What I learned
+
+- Fixing the input did more than polishing the output: a better photo makes every screen after it better.
+- Explaining each decision in plain words got the owner and the whole team behind the changes quickly.

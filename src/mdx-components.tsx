@@ -1,11 +1,25 @@
 import type { MDXComponents } from 'mdx/types';
+import { Decision } from '@/components/mdx/Decision';
+import { Figure } from '@/components/mdx/Figure';
+import { Glance } from '@/components/mdx/Glance';
+import { Prototype } from '@/components/mdx/Prototype';
+import { Screens } from '@/components/mdx/Screens';
+import { Solved } from '@/components/mdx/Solved';
 
 const components: MDXComponents = {
-  h2: (props) => <h2 className="mt-12 mb-4 text-h2 font-semibold text-fg" {...props} />,
-  h3: (props) => <h3 className="mt-8 mb-3 text-h3 font-semibold text-fg" {...props} />,
+  h2: (props) => <h2 className="mt-16 mb-4 text-h2 font-semibold text-fg" {...props} />,
+  h3: (props) => <h3 className="mt-10 mb-3 text-h3 font-semibold text-fg" {...props} />,
   p: (props) => <p className="mb-5 text-body-lg text-fg-muted" {...props} />,
-  ul: (props) => <ul className="mb-5 list-disc space-y-2 pl-5 text-body-lg text-fg-muted" {...props} />,
+  ul: (props) => <ul className="mb-5 list-disc space-y-2 pl-5 text-body-lg text-fg-muted marker:text-fg-subtle" {...props} />,
+  ol: (props) => <ol className="mb-5 list-decimal space-y-3 pl-5 text-body-lg text-fg-muted marker:font-mono marker:text-fg-subtle" {...props} />,
   strong: (props) => <strong className="font-semibold text-fg" {...props} />,
+  a: (props) => <a className="text-fg underline decoration-border-strong underline-offset-4 hover:decoration-accent" {...props} />,
+  Decision,
+  Figure,
+  Glance,
+  Prototype,
+  Screens,
+  Solved,
 };
 
 export function useMDXComponents(): MDXComponents {

@@ -8,7 +8,7 @@ const WORK_DIR = path.join(process.cwd(), 'src/content/work');
 
 /** MDX front-matter is untyped at runtime, so fail the build loudly on a malformed file. */
 function assertMeta(slug: string, meta: Partial<WorkMeta> | undefined): asserts meta is WorkMeta {
-  const required: (keyof WorkMeta)[] = ['title', 'summary', 'year', 'platform', 'role', 'cover', 'order', 'featured'];
+  const required: (keyof WorkMeta)[] = ['title', 'summary', 'year', 'platform', 'role', 'tools', 'cover', 'order', 'featured'];
   const missing = required.filter((key) => meta?.[key] === undefined);
   if (missing.length) {
     throw new Error(`src/content/work/${slug}.mdx: meta is missing ${missing.join(', ')}`);

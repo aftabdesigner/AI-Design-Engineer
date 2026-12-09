@@ -4,14 +4,116 @@ export const meta = {
   year: 2026,
   platform: 'Android',
   role: 'Solo product designer',
+  tools: ['Figma'],
   cover: { src: '/work/wallhub.webp', alt: 'WallHub home screen with popular collections and featured lock-screen wallpapers' },
   outcome: { value: '5M+', label: 'downloads on Google Play' },
+  stats: [
+    { value: '5M+', label: 'Downloads', source: 'Google Play listing, Nov 2026' },
+    { value: '4.3★', label: 'Rating', source: 'Google Play listing, Nov 2026' },
+    { value: '28%', label: 'Day-3 retention', source: 'Product analytics' },
+  ],
+  store: 'https://play.google.com/store/apps/details?id=com.wallhub.wallpaper.parallax.video',
   order: 2,
   featured: true,
 };
 
-## At a glance
+<Glance
+  problem="In most wallpaper apps the art is buried under ads and tiny thumbnails, and the preview looks nothing like your phone."
+  did="I designed the whole app: onboarding, browsing by type and collection, a lock-screen preview, one-tap apply, 24 Hours wallpapers, the AI Creator and Favorites."
+  outcome="A dark, art-first app, live on Google Play with 5M+ downloads, a 4.3★ rating and 28% day-3 retention."
+/>
 
-Live, 4K, parallax and fluid wallpapers, charging animations, wallpapers that change with the time of day, and an AI creator, in one dark, art-first app.
+## Overview
 
-{/* Full case study is ported in Milestone 2. */}
+WallHub is an Android wallpaper app with live, image, parallax and fluid wallpapers, charging animations, 24 Hours wallpapers that change with the time of day, and an AI Creator. I designed the whole app, from onboarding to setting a wallpaper.
+
+## The problem
+
+In most wallpaper apps the artwork is buried under ads, banners and tiny thumbnails, and the preview never shows how it will really look on your phone. WallHub also had a lot to offer, from live wallpapers to AI, and all of it had to fit without crowding the art.
+
+**Goals:**
+
+- The wallpapers, not the buttons or ads, fill the screen
+- People see how a wallpaper looks on their phone before setting it
+- Many kinds of wallpaper in one app, without it feeling crowded
+
+## Process
+
+1. **Look at the category.** The popular wallpaper apps all had small thumbnails, banners between rows, and a preview that looks nothing like your phone.
+2. **Art first.** One rule for every screen: the wallpapers are the product, so the interface stays dark and quiet, and orange is used only for what you can tap.
+3. **Organise by type.** Three bottom tabs (Wallpapers, AI Creator, Settings) and top tabs for Live, Image, Parallax, Fluid and Charging Animations. Popular collections show how many wallpapers each holds.
+4. **Show it like your phone.** Every card is the shape of a phone screen, and the preview puts the lock-screen clock and date on top.
+5. **Design 24 Hours.** One scene in four lights that changes with the time of day, shown side by side so the idea is clear before you tap.
+6. **Onboarding and AI Creator.** Four onboarding screens, each showing one kind of wallpaper, and an AI Creator with trending styles.
+
+## Key decisions
+
+<Decision title="Phone-shaped cards" why="A wallpaper is chosen by how it looks on the phone. Square thumbnails crop it, so people pick one and are surprised when it’s set.">
+Every wallpaper in every grid is shown in the tall shape of a phone screen, edge to edge.
+</Decision>
+
+<Decision title="The lock-screen clock in the preview" why="A busy image can make the clock hard to read. Seeing it in place answers the one question people have before setting it.">
+The preview shows the time and date on top of the wallpaper, and you swipe sideways to the next one. A full-screen view shows it exactly as it will look.
+</Decision>
+
+<Decision title="Show the 24 Hours idea, don’t explain it" why="A wallpaper that changes with the time of day is new to most people. Four versions next to each other explain it in a second, with no text needed.">
+The 24 Hours list shows each scene at 06:00, 12:00, 18:00 and 00:00 side by side.
+</Decision>
+
+<Decision title="Set it in one step" why="The moment someone decides they like a wallpaper is the moment to let them use it.">
+After download, one dialog asks: Home screen, Lock screen, or both.
+</Decision>
+
+## Final screens
+
+<Screens
+  title="First launch"
+  shots={[
+    { src: '/work/wallhub/01-onboarding-1.webp', alt: 'Onboarding screen introducing live wallpapers' },
+    { src: '/work/wallhub/02-onboarding-2.webp', alt: 'Onboarding screen introducing 4K live wallpapers' },
+    { src: '/work/wallhub/03-onboarding-3.webp', alt: 'Onboarding screen introducing animated wallpapers' },
+    { src: '/work/wallhub/04-onboarding-4.webp', alt: 'Onboarding screen introducing layered depth wallpapers' },
+  ]}
+>
+Four onboarding screens, one for each kind of wallpaper.
+</Screens>
+
+<Screens
+  title="Browse & 24 Hours"
+  shots={[
+    { src: '/work/wallhub/05-home.webp', alt: 'Home with wallpaper type tabs, popular collections and featured wallpapers' },
+    { src: '/work/wallhub/06-charging.webp', alt: 'Charging animations section' },
+    { src: '/work/wallhub/08-24-hours.webp', alt: '24 Hours list showing each scene at four times of day' },
+    { src: '/work/wallhub/09-24-hours-preview.webp', alt: 'Preview of a 24 Hours wallpaper for the current time' },
+  ]}
+>
+Tabs for each wallpaper type, collections with their size, and 24 Hours scenes shown at four times of day.
+</Screens>
+
+<Screens
+  title="Preview, set & create"
+  shots={[
+    { src: '/work/wallhub/11-preview-clock.webp', alt: 'Wallpaper preview with the lock-screen clock and date on top' },
+    { src: '/work/wallhub/12-set-wallpaper.webp', alt: 'Dialog to set the wallpaper on the home screen, lock screen or both' },
+    { src: '/work/wallhub/13-ai-creator.webp', alt: 'AI Creator with trending styles' },
+    { src: '/work/wallhub/14-favorites.webp', alt: 'Favorites grid of saved wallpapers' },
+  ]}
+>
+Preview with the real clock, set it in one dialog, or create something new with AI.
+</Screens>
+
+## How the design solves it
+
+<Solved
+  items={[
+    { problem: 'Art buried under ads, banners and tiny thumbnails', solution: 'A dark, quiet interface with large phone-shaped cards, where orange is kept for what you can tap.' },
+    { problem: 'Previews that look nothing like your phone', solution: 'A preview with the lock-screen clock and date on top, plus a full-screen view.' },
+    { problem: 'Many kinds of wallpaper in one crowded feed', solution: 'Tabs for Live, Image, Parallax, Fluid and Charging Animations, plus popular collections.' },
+    { problem: 'Too many steps between liking a wallpaper and using it', solution: 'Download, then Home screen, Lock screen or both in one dialog.' },
+  ]}
+/>
+
+## What I learned
+
+- In a content app, the best interface is the one you barely notice.
+- A new idea like 24 Hours is easier to show than to explain: four images side by side did the job of a tutorial.
