@@ -24,7 +24,7 @@ export function Hero() {
           <LivingName first={site.firstName} last={site.lastName} />
         </h1>
 
-        <div className="mt-10 grid gap-8 border-t border-border pt-8 lg:mt-14 lg:grid-cols-[1fr_auto] lg:items-end">
+        <div className="frame-ticks mt-10 grid gap-8 border-t border-border pt-8 lg:mt-14 lg:grid-cols-[1fr_auto] lg:items-end">
           <p className="max-w-[24ch] overflow-hidden text-h1 font-medium text-balance">
             <span className="rise block [animation-delay:140ms]">
               <span className="text-fg">{site.title}.</span>{" "}

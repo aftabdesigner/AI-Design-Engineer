@@ -545,3 +545,24 @@ html[data-theme-switch] * {
   -webkit-mask-image: radial-gradient(ellipse 75% 80% at 50% 45%, black 35%, transparent 100%);
   mask-image: radial-gradient(ellipse 75% 80% at 50% 45%, black 35%, transparent 100%);
 }
+/* Blueprint crosshairs at both ends of a rule, like marks on a design canvas. */
+.frame-ticks {
+  position: relative;
+}
+.frame-ticks::before,
+.frame-ticks::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  width: 11px;
+  height: 11px;
+  background:
+    linear-gradient(var(--c-fg-subtle), var(--c-fg-subtle)) center / 100% 1px no-repeat,
+    linear-gradient(var(--c-fg-subtle), var(--c-fg-subtle)) center / 1px 100% no-repeat;
+}
+.frame-ticks::before {
+  left: -5px;
+}
+.frame-ticks::after {
+  right: -5px;
+}

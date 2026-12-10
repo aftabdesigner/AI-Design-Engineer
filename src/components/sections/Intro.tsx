@@ -18,15 +18,22 @@ export function Intro() {
             <LitText text={STATEMENT} />
           </p>
 
-          <dl className="mt-14 grid grid-cols-3 gap-4 border-t border-border pt-6 lg:mt-20">
-            {site.proof.map((p) => (
-              <div key={p.label}>
+          {/* Bento: the downloads figure leads, the other two stack beside it. */}
+          <dl className="mt-14 grid grid-cols-2 gap-3 lg:mt-20 lg:grid-cols-3 lg:grid-rows-2">
+            {site.proof.map((p, i) => (
+              <div
+                key={p.label}
+                className={`flex flex-col justify-between gap-6 rounded-[1.25rem] border border-border bg-surface p-5 lg:p-7 ${
+                  i === 0 ? 'col-span-2 lg:row-span-2' : ''
+                }`}
+              >
                 <dt className="sr-only">{p.label}</dt>
-                <dd className="text-display font-semibold text-fg">
+                <dd className={`font-semibold text-fg ${i === 0 ? 'text-hero leading-none' : 'text-display'}`}>
                   <CountUp value={p.value} />
                 </dd>
-                <dd aria-hidden="true" className="mt-1 text-small text-fg-muted">
+                <dd aria-hidden="true" className="text-small text-fg-muted">
                   {p.label}
+                  {i === 0 && <span className="block text-fg-subtle">Public Google Play listings of apps I designed, Nov 2026</span>}
                 </dd>
               </div>
             ))}
