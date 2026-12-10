@@ -72,7 +72,7 @@ export function Loader() {
         <p className="font-mono text-micro uppercase tracking-wide opacity-70">{site.title}</p>
         <div className="mt-2 flex items-end justify-between gap-6">
           <p className="text-h2 font-medium">I design it. I build it.</p>
-          <p className="font-mono text-hero leading-none tabular-nums">{String(count).padStart(3, '0')}</p>
+          <p className="font-mono text-[length:var(--fs-counter)] leading-none tabular-nums">{String(count).padStart(3, '0')}</p>
         </div>
         <div className="mt-6 h-px w-full bg-current opacity-20" />
         <div className="-mt-px h-px origin-left bg-accent" style={{ transform: `scaleX(${count / 100})` }} />

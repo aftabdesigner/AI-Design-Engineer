@@ -66,7 +66,9 @@
  * Phone Cleaner screen, switched by data-pg-theme, independent of the site theme.
  */
 :root {
-  --fs-hero: clamp(2.75rem, 1.4rem + 5.4vw, 5.75rem);
+  /* The name in the homepage hero: one line on desktop, edge to edge. */
+  --fs-hero: clamp(3.5rem, 0.6rem + 10.4vw, 10.5rem);
+  --fs-counter: clamp(2.75rem, 1.4rem + 5.4vw, 5.75rem);
   --dur-slow: 520ms;
 
   --swatch-blue: #1a6cfc; /* Phone Cleaner brand */

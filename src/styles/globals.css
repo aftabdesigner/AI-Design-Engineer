@@ -221,15 +221,7 @@
   view-timeline: --hero block;
   overflow: clip;
 }
-/* Below lg the playground stacks under the copy, so the fill is kept to the copy block
- * (the nearest --hero wins) and never covers the playground. */
-@media (width < 64rem) {
-  .hero-copy {
-    view-timeline: --hero block;
-    overflow: clip;
-    border-radius: var(--r-lg);
-  }
-}
+
 .dot-pop {
   display: inline-block;
   animation: dot-pop var(--dur-slow) var(--motion-ease) 320ms both;
@@ -248,12 +240,7 @@
       animation-timeline: --hero;
       animation-range: exit 0% exit 100%;
     }
-    /* Phones: the copy block leaves fast under the header, so finish the fill sooner. */
-    @media (width < 64rem) {
-      .dot-fill {
-        animation-range: exit 0% exit 55%;
-      }
-    }
+
   }
 }
 @keyframes dot-fill {
@@ -473,4 +460,34 @@ html:has(.menu[open]) {
     border-color var(--dur-fast),
     opacity var(--dur-fast),
     scale var(--dur-fast);
+}
+/* ───────────── Homepage, editorial layout ───────────── */
+
+/* Intro statement: words go from faint to full ink in reading order as it scrolls up.
+ * Faint is a mix of ink and paper that still passes 3:1 for this large text. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lit {
+      view-timeline: --lit block;
+    }
+    .lit-word {
+      animation: lit linear both;
+      animation-timeline: --lit;
+      animation-range: cover calc(12% + var(--p, 0) * 38%) cover calc(16% + var(--p, 0) * 38%);
+    }
+  }
+}
+@keyframes lit {
+  from {
+    color: color-mix(in oklab, var(--c-fg) 42%, var(--c-bg));
+  }
+}
+
+/* Project stack: from tablet up, each card sticks below the top and the next one
+ * slides over it. Each sits a little lower so the edges of earlier cards stay visible. */
+@media (width >= 48rem) {
+  .stack-item {
+    position: sticky;
+    top: calc(1.5rem + var(--i, 0) * 0.875rem);
+  }
 }
