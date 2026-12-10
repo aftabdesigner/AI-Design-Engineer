@@ -1,8 +1,8 @@
 /** Options for the homepage playground. Colours are token names, never raw values. */
 
 export const accents = [
-  { id: 'blue', label: 'Blue', token: '--swatch-blue' },
   { id: 'ember', label: 'Ember', token: '--swatch-ember' },
+  { id: 'blue', label: 'Blue', token: '--swatch-blue' },
   { id: 'mint', label: 'Mint', token: '--swatch-mint' },
   { id: 'rose', label: 'Rose', token: '--swatch-rose' },
 ] as const;
@@ -27,4 +27,4 @@ export type PlaygroundState = {
   radius: number;
 };
 
-export const initialState: PlaygroundState = { theme: 'light', accent: 'blue', density: 'regular', radius: 14 };
+export const initialState: PlaygroundState = { theme: 'light', accent: 'ember', density: 'regular', radius: 14 };

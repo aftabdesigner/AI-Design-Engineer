@@ -72,26 +72,26 @@
   --dur-slow: 520ms;
 
   --swatch-blue: #1a6cfc; /* Phone Cleaner brand */
-  --swatch-ember: #e0560f;
+  --swatch-ember: #b93d0c; /* the site accent; white text 5.8:1 */
   --swatch-mint: #0f9d74;
   --swatch-rose: #d92d5b;
 }
 
 .pg {
-  --pg-bg: #eef2fa;
+  --pg-bg: #f1f0ea;
   --pg-surface: #ffffff;
-  --pg-fg: #0f1729;
-  --pg-muted: #5f6b82;
-  --pg-border: #dfe5f0;
+  --pg-fg: #17160f;
+  --pg-muted: #5f5d55;
+  --pg-border: #e4e2d9;
   --pg-on-accent: #ffffff;
 }
 
 .pg[data-pg-theme='dark'] {
-  --pg-bg: #0b1020;
-  --pg-surface: #151b2e;
-  --pg-fg: #e8ecf6;
-  --pg-muted: #8f99b0;
-  --pg-border: #263049;
+  --pg-bg: #0b0b0a;
+  --pg-surface: #181816;
+  --pg-fg: #eceae3;
+  --pg-muted: #aeaba1;
+  --pg-border: #2a2925;
 }
 
 @media (prefers-reduced-motion: reduce) {
