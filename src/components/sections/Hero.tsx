@@ -1,6 +1,7 @@
 import { Playground } from '@/components/playground/Playground';
 import { Availability } from '@/components/ui/Availability';
 import { ButtonLink } from '@/components/ui/ButtonLink';
+import { CountUp } from '@/components/ui/CountUp';
 import { Icon } from '@/components/ui/Icon';
 import { site } from '@/lib/site';
 
@@ -38,7 +39,7 @@ export function Hero() {
         <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-1 font-mono text-small text-fg-muted">
           {site.proof.map((p) => (
             <li key={p.label}>
-              <span className="text-fg">{p.value}</span> {p.label}
+              <CountUp value={p.value} className="text-fg" /> {p.label}
             </li>
           ))}
         </ul>
