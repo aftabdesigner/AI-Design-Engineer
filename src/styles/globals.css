@@ -491,3 +491,52 @@ html:has(.menu[open]) {
     top: calc(1.5rem + var(--i, 0) * 0.875rem);
   }
 }
+/* ───────────── Interactive layer ───────────── */
+
+/* Covers rest in grey ink; a soft lens follows the cursor and paints the real colours
+ * back in (CoverEffects sets --rx/--ry/--rr). Only for mouse and trackpad, where the
+ * script runs; on touch the covers are simply in colour. */
+.cover-ink {
+  display: none;
+}
+html[data-cover-fx] .cover-ink {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  -webkit-backdrop-filter: grayscale(1) contrast(1.06);
+  backdrop-filter: grayscale(1) contrast(1.06);
+  -webkit-mask-image: radial-gradient(circle var(--rr, 0px) at var(--rx, 50%) var(--ry, 50%), transparent 55%, black 100%);
+  mask-image: radial-gradient(circle var(--rr, 0px) at var(--rx, 50%) var(--ry, 50%), transparent 55%, black 100%);
+}
+
+/* Phones tilt toward the cursor and fan out a little while the cover is hovered. */
+.screen-cover {
+  perspective: 1100px;
+}
+.screen-phone {
+  transform: translateX(calc(var(--dir, 0) * var(--on, 0) * 9%)) translateY(var(--lift, 0))
+    rotateY(calc(var(--tx, 0) * 12deg)) rotateX(calc(var(--ty, 0) * -9deg));
+  transition: transform var(--dur-base) var(--motion-ease);
+}
+
+/* Theme switch: the new theme spreads out in a circle from the toggle (ThemeToggle). */
+html[data-theme-switch]::view-transition-old(root) {
+  animation: none;
+}
+html[data-theme-switch]::view-transition-new(root) {
+  animation: theme-reveal 650ms var(--motion-ease);
+}
+/* Everything joins the one root snapshot, so the whole page switches inside the circle. */
+html[data-theme-switch] * {
+  view-transition-name: none !important;
+}
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--vt-x, 100%) var(--vt-y, 0));
+  }
+  to {
+    clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 100%) var(--vt-y, 0));
+  }
+}

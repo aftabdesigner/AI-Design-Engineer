@@ -56,7 +56,7 @@ export function CaseStudyHeader({ work }: { work: WorkEntry }) {
         </div>
       )}
 
-      <CoverFrame slug={work.slug} className="mt-10">
+      <CoverFrame slug={work.slug} className="mt-10" interactive={false}>
         <WorkCover work={work} preload sizes="(min-width: 1200px) 1152px, 100vw" screenSizes="(min-width: 1200px) 320px, 28vw" />
       </CoverFrame>
     </header>
