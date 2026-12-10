@@ -411,3 +411,66 @@ html:has(.menu[open]) {
 .menu[open] .menu-foot {
   animation: fade var(--dur-slow) ease-out 360ms both;
 }
+/* ───────────── Motion pass ───────────── */
+
+/* Section headings: each word rises out of its own mask as the heading scrolls in.
+ * One view timeline on the heading; each word starts a little later (--i). */
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.word {
+  display: inline-block;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .words {
+      view-timeline: --words block;
+    }
+    .word {
+      animation: word-rise linear both;
+      animation-timeline: --words;
+      /* 'entry' is only as long as the heading is tall, so end the range in 'cover' terms (~150px of scroll). */
+      animation-range: entry calc(var(--i, 0) * 25%) cover calc(14% + var(--i, 0) * 3%);
+    }
+  }
+}
+@keyframes word-rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+/* Covers drift a little inside their frame as the page scrolls (depth, not distraction). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .cover-parallax {
+      animation: cover-drift linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+  }
+}
+@keyframes cover-drift {
+  from {
+    translate: 0 -4%;
+  }
+  to {
+    translate: 0 4%;
+  }
+}
+
+/* Magnetic elements (Magnetic.tsx sets --mx/--my). Uses `translate`, so it stacks with hover transforms. */
+[data-magnetic] {
+  translate: var(--mx, 0) var(--my, 0);
+  transition:
+    translate var(--dur-slow) var(--motion-ease),
+    color var(--dur-fast),
+    background-color var(--dur-fast),
+    border-color var(--dur-fast),
+    opacity var(--dur-fast),
+    scale var(--dur-fast);
+}

@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from 'next/font/google';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { Loader } from '@/components/layout/Loader';
+import { Magnetic } from '@/components/layout/Magnetic';
 import { ThemeScript } from '@/components/layout/ThemeScript';
 import { site } from '@/lib/site';
 import '@/styles/globals.css';
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="flex min-h-dvh flex-col">
         <ThemeScript />
         <Loader />
+        <Magnetic />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-40 focus:rounded-md focus:bg-fg focus:px-4 focus:py-2 focus:text-bg"

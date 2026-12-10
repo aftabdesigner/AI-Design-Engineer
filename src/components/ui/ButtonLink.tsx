@@ -15,5 +15,5 @@ type Props = ComponentProps<typeof Link> & { variant?: Variant };
 
 /** A link styled as a button. 44px tall to meet touch-target size on mobile. */
 export function ButtonLink({ variant = 'primary', className = '', ...props }: Props) {
-  return <Link className={`${base} ${variants[variant]} ${className}`} {...props} />;
+  return <Link data-magnetic="" className={`${base} ${variants[variant]} ${className}`} {...props} />;
 }

@@ -11,7 +11,14 @@ export function Footer() {
           href="/contact"
           className="group mt-3 inline-flex items-center gap-4 text-display font-semibold text-fg transition-colors transition-quick hover:text-accent"
         >
-          Let’s build it.
+          <span className="relative">
+            Let’s build it.
+            {/* Underline draws in from the left on hover. */}
+            <span
+              aria-hidden="true"
+              className="absolute inset-x-0 -bottom-1 h-[3px] origin-left scale-x-0 rounded-full bg-accent transition-transform transition-base group-hover:scale-x-100"
+            />
+          </span>
           <Icon name="arrow-right" className="size-[0.7em] transition-transform transition-base group-hover:translate-x-2" />
         </Link>
       </div>
