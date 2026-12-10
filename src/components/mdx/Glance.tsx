@@ -12,7 +12,7 @@ export function Glance({ problem, did, outcome }: Props) {
     <dl className="my-10 grid gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-3">
       {rows.map((row) => (
         <div key={row.label} className="bg-surface p-5">
-          <dt className="font-mono text-micro uppercase tracking-wide text-fg-subtle">{row.label}</dt>
+          <dt className="text-small text-fg-subtle">{row.label}</dt>
           <dd className="mt-2 text-body text-fg">{row.text}</dd>
         </div>
       ))}

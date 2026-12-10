@@ -48,7 +48,7 @@ export default function AboutPage() {
           <ul className="mt-6 space-y-5">
             {education.map((e) => (
               <li key={e.title}>
-                <p className="font-mono text-micro uppercase tracking-wide text-fg-subtle">{e.period}</p>
+                <p className="font-mono text-small text-fg-subtle tabular-nums">{e.period}</p>
                 <p className="mt-1 text-body font-medium text-fg">{e.title}</p>
                 <p className="text-small text-fg-muted">{e.place}</p>
               </li>

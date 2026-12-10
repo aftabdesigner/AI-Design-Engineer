@@ -6,7 +6,7 @@ export function Footer() {
   return (
     <footer className="mt-24 border-t border-border print:hidden">
       <div className="page-x py-16">
-        <p className="font-mono text-micro uppercase tracking-wide text-fg-subtle">Next project</p>
+        <p className="text-small text-fg-subtle">Next project</p>
         <Link
           href="/contact"
           className="group mt-3 inline-flex items-center gap-4 text-display font-semibold text-fg transition-colors transition-quick hover:text-accent"

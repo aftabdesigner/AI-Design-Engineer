@@ -16,7 +16,7 @@ export function LocalTime() {
   }, []);
 
   return (
-    <span className="font-mono text-micro uppercase tracking-wide text-fg-subtle tabular-nums">
+    <span className="text-small text-fg-subtle tabular-nums">
       Lahore <span className="text-fg-muted">{time ?? '--:--'}</span>
     </span>
   );

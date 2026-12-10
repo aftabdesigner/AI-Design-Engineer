@@ -21,7 +21,7 @@ export default function ContactPage() {
         </p>
         <dl className="mt-8 space-y-4 text-small">
           <div>
-            <dt className="font-mono text-micro uppercase tracking-wide text-fg-subtle">Email</dt>
+            <dt className="text-small text-fg-subtle">Email</dt>
             <dd className="mt-1">
               <a href={`mailto:${site.email}`} className="text-fg underline decoration-border-strong underline-offset-4 hover:decoration-accent">
                 {site.email}
@@ -29,7 +29,7 @@ export default function ContactPage() {
             </dd>
           </div>
           <div>
-            <dt className="font-mono text-micro uppercase tracking-wide text-fg-subtle">Based in</dt>
+            <dt className="text-small text-fg-subtle">Based in</dt>
             <dd className="mt-1 text-fg">
               {site.location} · {site.timezone}, working remotely
             </dd>

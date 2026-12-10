@@ -130,7 +130,7 @@ export default async function CvPage() {
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="mt-10 print:mt-6">
-      <h2 className="mb-4 font-mono text-micro uppercase tracking-wide text-fg-subtle print:mb-2">{title}</h2>
+      <h2 className="mb-4 text-small text-fg-subtle print:mb-2">{title}</h2>
       {children}
     </section>
   );

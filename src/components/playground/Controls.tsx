@@ -18,7 +18,7 @@ type SegmentedProps<T extends string> = {
 export function Segmented<T extends string>({ legend, name, options, value, onChange }: SegmentedProps<T>) {
   return (
     <fieldset>
-      <legend className="font-mono text-micro uppercase tracking-wide text-fg-subtle">{legend}</legend>
+      <legend className="text-small text-fg-subtle">{legend}</legend>
       <div className="mt-2 inline-flex rounded-md border border-border bg-surface-sunk p-0.5">
         {options.map((o) => (
           <label
@@ -43,7 +43,7 @@ type SwatchProps<T extends string> = {
 export function Swatches<T extends string>({ options, value, onChange }: SwatchProps<T>) {
   return (
     <fieldset>
-      <legend className="font-mono text-micro uppercase tracking-wide text-fg-subtle">Accent</legend>
+      <legend className="text-small text-fg-subtle">Accent</legend>
       <div className="mt-2 flex gap-2">
         {options.map((o) => (
           <label
@@ -66,7 +66,7 @@ type RangeProps = { label: string; min: number; max: number; step: number; value
 export function Range({ label, min, max, step, value, unit, onChange }: RangeProps) {
   return (
     <label className="block">
-      <span className="flex justify-between font-mono text-micro uppercase tracking-wide text-fg-subtle">
+      <span className="flex justify-between text-small text-fg-subtle">
         {label}
         <span className="text-fg">
           {value}

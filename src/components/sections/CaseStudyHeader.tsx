@@ -14,14 +14,14 @@ export function CaseStudyHeader({ work }: { work: WorkEntry }) {
 
   return (
     <header>
-      <p className="font-mono text-micro uppercase tracking-wide text-fg-subtle">Case study · {work.platform}</p>
+      <p className="text-small text-fg-subtle">Case study · {work.platform}</p>
       <h1 className="mt-3 max-w-[22ch] text-h1 font-semibold text-fg">{work.title}</h1>
       <p className="mt-4 max-w-[58ch] text-body-lg text-fg-muted">{work.summary}</p>
 
       <dl className="mt-8 grid grid-cols-2 gap-6 border-t border-border pt-6 md:grid-cols-4">
         {facts.map((f) => (
           <div key={f.label}>
-            <dt className="font-mono text-micro uppercase tracking-wide text-fg-subtle">{f.label}</dt>
+            <dt className="text-small text-fg-subtle">{f.label}</dt>
             <dd className="mt-1 text-small text-fg">{f.value}</dd>
           </div>
         ))}
@@ -39,7 +39,7 @@ export function CaseStudyHeader({ work }: { work: WorkEntry }) {
           ))}
           {!work.stats?.length && work.status && (
             <p className="text-small text-fg">
-              <span className="font-mono text-micro uppercase tracking-wide text-fg-subtle">Status · </span>
+              <span className="text-small text-fg-subtle">Status · </span>
               {work.status}
             </p>
           )}

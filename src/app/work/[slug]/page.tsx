@@ -43,7 +43,7 @@ export default async function CaseStudyPage({ params }: Props) {
         <nav aria-label="Next case study" className="mt-20 border-t border-border pt-6">
           <Link href={`/work/${next.slug}`} transitionTypes={['nav-forward']} className="group flex items-center justify-between gap-4">
             <span>
-              <span className="block font-mono text-micro uppercase tracking-wide text-fg-subtle">Next case study</span>
+              <span className="block text-small text-fg-subtle">Next case study</span>
               <span className="mt-1 block text-h2 font-semibold text-fg group-hover:text-accent">{next.title}</span>
             </span>
             <Icon name="arrow-right" className="shrink-0 text-fg-subtle transition-transform transition-quick group-hover:translate-x-1" />

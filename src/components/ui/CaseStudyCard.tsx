@@ -40,7 +40,7 @@ export function CaseStudyCard({ work, preload = false, headingLevel: Heading = '
         </span>
 
       <div className="mt-4 min-w-0">
-        <p className="font-mono text-micro uppercase tracking-wide text-fg-subtle">{meta}</p>
+        <p className="text-small text-fg-subtle">{meta}</p>
         <Heading className="mt-1.5 text-h3 font-semibold text-balance text-fg">
           <Link
             href={`/work/${work.slug}`}

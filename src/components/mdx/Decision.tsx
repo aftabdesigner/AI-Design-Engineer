@@ -15,7 +15,7 @@ export function Decision({ title, why, image, children }: Props) {
       <h3 className="text-h3 font-semibold text-fg">{title}</h3>
       <div className="mt-3 text-body-lg text-fg-muted [&>p]:mb-0">{children}</div>
       <p className="mt-4 border-l-2 border-accent pl-4 text-body text-fg">
-        <span className="font-mono text-micro uppercase tracking-wide text-fg-subtle">Why · </span>
+        <span className="text-small text-fg-subtle">Why · </span>
         {why}
       </p>
       {image && (

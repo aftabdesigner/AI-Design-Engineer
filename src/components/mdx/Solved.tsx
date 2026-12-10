@@ -7,10 +7,10 @@ export function Solved({ items }: Props) {
       <table className="w-full border-collapse text-left text-body">
         <thead className="bg-surface-sunk">
           <tr>
-            <th scope="col" className="w-1/2 px-4 py-3 font-mono text-micro font-normal uppercase tracking-wide text-fg-subtle">
+            <th scope="col" className="w-1/2 px-4 py-3 text-small font-normal text-fg-subtle">
               Problem
             </th>
-            <th scope="col" className="px-4 py-3 font-mono text-micro font-normal uppercase tracking-wide text-fg-subtle">
+            <th scope="col" className="px-4 py-3 text-small font-normal text-fg-subtle">
               How the design solves it
             </th>
           </tr>

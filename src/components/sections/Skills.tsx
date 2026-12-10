@@ -10,7 +10,7 @@ export function Skills({ groups }: { groups: SkillGroup[] }) {
           <div key={group.title}>
             <div className="flex items-baseline justify-between gap-3">
               <h3 className="text-h3 font-semibold text-fg">{group.title}</h3>
-              <span className="font-mono text-micro uppercase tracking-wide text-fg-subtle">{group.level}</span>
+              <span className="text-small text-fg-subtle">{group.level}</span>
             </div>
             <ul className="mt-4 flex flex-wrap gap-2">
               {group.items.map((item) => (
