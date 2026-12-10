@@ -6,9 +6,14 @@ import { More } from '@/components/mdx/More';
 import { Prototype } from '@/components/mdx/Prototype';
 import { Screens } from '@/components/mdx/Screens';
 import { Solved } from '@/components/mdx/Solved';
+import { Words } from '@/components/ui/Words';
 
 const components: MDXComponents = {
-  h2: (props) => <h2 className="mt-16 mb-4 text-h2 font-semibold text-fg" {...props} />,
+  h2: ({ children, ...props }) => (
+    <h2 className="words mt-16 mb-4 text-h2 font-semibold text-fg" {...props}>
+      <Words>{children}</Words>
+    </h2>
+  ),
   h3: (props) => <h3 className="mt-10 mb-3 text-h3 font-semibold text-fg" {...props} />,
   p: (props) => <p className="mb-5 text-body-lg text-fg-muted" {...props} />,
   ul: (props) => <ul className="mb-5 list-disc space-y-2 pl-5 text-body-lg text-fg-muted marker:text-fg-subtle" {...props} />,

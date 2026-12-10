@@ -1,14 +1,15 @@
 import Link from 'next/link';
 import { CaseStudyCard } from '@/components/ui/CaseStudyCard';
 import { Icon } from '@/components/ui/Icon';
+import { Words } from '@/components/ui/Words';
 import type { WorkEntry } from '@/types/work';
 
 export function FeaturedWork({ work }: { work: WorkEntry[] }) {
   return (
     <section id="work" aria-labelledby="work-title" className="page-x scroll-mt-8">
       <div className="flex items-baseline justify-between gap-4 border-t border-border pt-6">
-        <h2 id="work-title" className="text-h2 font-semibold text-fg">
-          Selected work
+        <h2 id="work-title" className="words text-h2 font-semibold text-fg">
+          <Words>Selected work</Words>
         </h2>
         <Link
           href="/work"
