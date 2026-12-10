@@ -1,6 +1,6 @@
-import Image from 'next/image';
 import { CoverFrame } from '@/components/ui/CoverFrame';
 import { Icon } from '@/components/ui/Icon';
+import { WorkCover } from '@/components/ui/WorkCover';
 import type { WorkEntry } from '@/types/work';
 
 /** Title, facts, proof numbers and cover at the top of a case study. */
@@ -57,7 +57,7 @@ export function CaseStudyHeader({ work }: { work: WorkEntry }) {
       )}
 
       <CoverFrame slug={work.slug} className="mt-10">
-        <Image src={work.cover.src} alt={work.cover.alt} fill preload sizes="(min-width: 1200px) 1152px, 100vw" className="object-cover" />
+        <WorkCover work={work} preload sizes="(min-width: 1200px) 1152px, 100vw" screenSizes="(min-width: 1200px) 320px, 28vw" />
       </CoverFrame>
     </header>
   );

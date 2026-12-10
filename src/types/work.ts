@@ -23,6 +23,11 @@ export type WorkMeta = {
   tools: string[];
   cover: { src: string; alt: string };
   /**
+   * Three flat app screens for the shared cover style (ScreenCover). When set, they
+   * replace `cover` on cards and the case-study hero; `cover` stays for social images.
+   */
+  screens?: { src: string; alt: string }[];
+  /**
    * The single outcome shown on the card. Must be verifiable:
    * a public store figure, a measured result, or an honest status.
    */

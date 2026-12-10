@@ -1,7 +1,7 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { CoverFrame } from '@/components/ui/CoverFrame';
 import { Icon } from '@/components/ui/Icon';
+import { WorkCover } from '@/components/ui/WorkCover';
 import { Words } from '@/components/ui/Words';
 import type { WorkEntry } from '@/types/work';
 
@@ -73,13 +73,8 @@ function ProjectCard({ work, index }: { work: WorkEntry; index: number }) {
       </div>
 
       <CoverFrame slug={work.slug} className="order-1 rounded-[1.25rem] md:order-2">
-        <Image
-          src={work.cover.src}
-          alt={work.cover.alt}
-          fill
-          sizes="(min-width: 1440px) 620px, (min-width: 768px) 55vw, 100vw"
-          className="object-cover transition-transform transition-base group-hover:scale-[1.03]"
-        />
+        <WorkCover work={work} sizes="(min-width: 1440px) 620px, (min-width: 768px) 55vw, 100vw" screenSizes="(min-width: 768px) 180px, 28vw" />
+
       </CoverFrame>
     </article>
   );

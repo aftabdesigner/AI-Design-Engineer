@@ -1,8 +1,8 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import type { WorkEntry } from '@/types/work';
 import { CoverFrame } from './CoverFrame';
 import { Icon } from './Icon';
+import { WorkCover } from './WorkCover';
 
 type Props = {
   work: WorkEntry;
@@ -24,14 +24,8 @@ export function CaseStudyCard({ work, preload = false, headingLevel: Heading = '
   return (
     <article className="group relative flex flex-col rounded-lg outline-offset-6 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-accent">
       <CoverFrame slug={work.slug}>
-        <Image
-          src={work.cover.src}
-          alt={work.cover.alt}
-          fill
-          sizes="(min-width: 1440px) 560px, (min-width: 768px) 50vw, 100vw"
-          preload={preload}
-          className="object-cover transition-transform transition-base group-hover:scale-[1.015]"
-        />
+        <WorkCover work={work} preload={preload} sizes="(min-width: 1440px) 560px, (min-width: 768px) 50vw, 100vw" screenSizes="(min-width: 768px) 160px, 28vw" />
+
       </CoverFrame>
       {/* Decorative: the title link is the real link. The arrow opens into a label on hover/focus.
           Outside the cover frame so it stays put while the image drifts (parallax). */}
