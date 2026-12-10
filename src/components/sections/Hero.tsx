@@ -1,9 +1,9 @@
-import { Availability } from "@/components/ui/Availability";
-import { ButtonLink } from "@/components/ui/ButtonLink";
-import { Icon } from "@/components/ui/Icon";
-import { site } from "@/lib/site";
-import { DotField } from "./DotField";
-import { LivingName } from "./LivingName";
+import { Availability } from '@/components/ui/Availability';
+import { ButtonLink } from '@/components/ui/ButtonLink';
+import { Icon } from '@/components/ui/Icon';
+import { site } from '@/lib/site';
+import { DotField } from './DotField';
+import { LivingName } from './LivingName';
 
 /** One idea per screen: the name, set as large as the page allows, and one line on what I do. */
 export function Hero() {
@@ -27,10 +27,8 @@ export function Hero() {
         <div className="frame-ticks mt-10 grid gap-8 border-t border-border pt-8 lg:mt-14 lg:grid-cols-[1fr_auto] lg:items-end">
           <p className="max-w-[24ch] overflow-hidden text-h1 font-medium text-balance">
             <span className="rise block [animation-delay:140ms]">
-              <span className="text-fg">{site.title}.</span>{" "}
-              <span className="text-fg-muted">
-                I design mobile apps people use, and build them.
-              </span>
+              <span className="text-fg">{site.title}.</span>{' '}
+              <span className="text-fg-muted">I design mobile apps people use, and build them.</span>
             </span>
           </p>
           <div className="flex flex-wrap gap-3">
