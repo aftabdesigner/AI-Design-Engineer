@@ -12,7 +12,7 @@ type Props = { first: string; last: string };
 /**
  * The hero name, letter by letter. Letters near the cursor (or finger) swell to a heavier
  * weight of the variable font and settle back as it moves away. On load a single wave runs
- * across the name so people notice it is alive. Off with reduced motion and before JS.
+ * across the name, and keeps returning every few seconds while idle. Off with reduced motion and before JS.
  */
 export function LivingName({ first, last }: Props) {
   const root = useRef<HTMLSpanElement>(null);
@@ -107,7 +107,14 @@ export function LivingName({ first, last }: Props) {
     const html = document.documentElement;
     let waitLoader: MutationObserver | undefined;
     let waveTimer = 0;
-    const armWave = () => (waveTimer = window.setTimeout(startWave, 700));
+    // After the intro, the wave keeps coming back every few seconds while nobody is touching the name.
+    let idle = 0;
+    const armWave = () => {
+      waveTimer = window.setTimeout(startWave, 700);
+      idle = window.setInterval(() => {
+        if (!pointer && visible && !document.hidden) startWave();
+      }, 4200);
+    };
     if (html.dataset.loading === '1') {
       waitLoader = new MutationObserver(() => {
         if (html.dataset.loading === '1') return;
@@ -130,6 +137,7 @@ export function LivingName({ first, last }: Props) {
     return () => {
       cancelAnimationFrame(raf);
       clearTimeout(waveTimer);
+      clearInterval(idle);
       waitLoader?.disconnect();
       io.disconnect();
       window.removeEventListener('pointermove', onPointer);

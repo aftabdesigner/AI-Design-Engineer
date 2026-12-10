@@ -595,3 +595,103 @@ html[data-theme-switch] * {
     scale: 0.88;
   }
 }
+/* 3D hero ring fades in once its screens have loaded. */
+.screen-orbit {
+  opacity: 0;
+  transition: opacity 900ms var(--motion-ease);
+}
+.screen-orbit[data-ready] {
+  opacity: 1;
+}
+/* ───────────── Ambient motion: things that move without being touched ───────────── */
+
+/* Screen strip: a tilted band sliding left forever; the row is doubled, so -50% loops seamlessly. */
+.screen-strip {
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+}
+.screen-strip-tilt {
+  rotate: -3deg;
+  width: 112%;
+  margin-left: -6%;
+}
+.screen-strip-track {
+  animation: strip-slide 70s linear infinite;
+}
+@keyframes strip-slide {
+  to {
+    translate: -50% 0;
+  }
+}
+
+/* Cover phones float gently, each a little out of step. */
+.screen-phone {
+  animation: phone-float 5.5s ease-in-out infinite alternate;
+  animation-delay: calc(var(--dir, 0) * -1.8s);
+}
+@keyframes phone-float {
+  from {
+    translate: 0 -2.5%;
+  }
+  to {
+    translate: 0 2.5%;
+  }
+}
+
+/* Cursor ring (Cursor.tsx): trails the mouse, grows on links, opens into "View" on projects. */
+.cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 200;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.cursor-ring[data-on] {
+  opacity: 1;
+}
+.cursor-ring-dot {
+  position: absolute;
+  left: -18px;
+  top: -18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1.5px solid var(--c-fg);
+  transition:
+    scale 320ms var(--motion-ease),
+    background-color 320ms ease,
+    border-color 320ms ease;
+}
+.cursor-ring[data-mode='link'] .cursor-ring-dot {
+  scale: 1.5;
+  background: color-mix(in oklab, var(--c-fg) 8%, transparent);
+}
+.cursor-ring[data-mode='view'] .cursor-ring-dot {
+  scale: 2.4;
+  border-color: var(--c-accent);
+  background: var(--c-accent);
+}
+.cursor-ring[data-down] .cursor-ring-dot {
+  scale: 0.8;
+}
+.cursor-ring-label {
+  position: absolute;
+  translate: -50% -50%;
+  font-size: var(--fs-small, 0.875rem);
+  font-weight: 500;
+  color: var(--c-accent-fg);
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.cursor-ring[data-mode='view'] .cursor-ring-label {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen-strip-track,
+  .screen-phone {
+    animation: none;
+  }
+}

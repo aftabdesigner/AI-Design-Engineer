@@ -24,7 +24,7 @@ const mix = (a: RGB, b: RGB, t: number) => `rgb(${a.map((v, i) => Math.round(v +
 /**
  * A quiet dot grid behind the hero, like a design canvas. Dots near the cursor (or finger)
  * grow, lean away and warm to the accent; a tap sends a ripple through the grid.
- * Draws only while something is moving. Static grid with reduced motion.
+ * A slow swell and a wandering glow keep it moving on its own while it is on screen. Static grid with reduced motion.
  */
 export function DotField() {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -47,10 +47,12 @@ export function DotField() {
     let raf = 0;
     let visible = true;
 
+    let palette: string[] = [];
     const readColors = () => {
       const css = getComputedStyle(document.documentElement);
       ink = toRGB(css.getPropertyValue('--c-border-strong'));
       accent = toRGB(css.getPropertyValue('--c-accent'));
+      palette = Array.from({ length: 21 }, (_, i) => mix(ink, accent, i / 20));
     };
 
     const resize = () => {
@@ -94,7 +96,10 @@ export function DotField() {
             const fade = Math.max(0, 1 - front / 700);
             k = Math.max(k, band * fade);
           }
-          ctx.fillStyle = k > 0.02 ? mix(ink, accent, Math.min(1, k * 1.4)) : `rgb(${ink.join(',')})`;
+          // A slow diagonal swell rolls across the grid on its own.
+          const wv = 0.5 + 0.5 * Math.sin(x * 0.011 + y * 0.007 - now * 0.0016);
+          k = Math.max(k, wv ** 6 * 0.45);
+          ctx.fillStyle = palette[Math.round(Math.min(1, k * 1.4) * 20)]!;
           ctx.beginPath();
           ctx.arc(x + dx, y + dy, BASE + GROW * k, 0, Math.PI * 2);
           ctx.fill();
@@ -104,15 +109,16 @@ export function DotField() {
 
     const frame = (now: number) => {
       raf = 0;
-      const target = pointer ? 1 : 0;
-      strength += (target - strength) * 0.12;
-      if (pointer) {
-        smooth.x += (pointer.x - smooth.x) * 0.22;
-        smooth.y += (pointer.y - smooth.y) * 0.22;
-      }
+      // With no cursor, a soft glow wanders through the grid by itself; the cursor takes over when it arrives.
+      const ghost = { x: w * (0.5 + 0.4 * Math.sin(now * 0.00023)), y: h * (0.5 + 0.34 * Math.sin(now * 0.00031 + 1)) };
+      const aim = pointer ?? ghost;
+      const target = pointer ? 1 : 0.7;
+      strength += (target - strength) * 0.06;
+      const follow = pointer ? 0.22 : 0.05;
+      smooth.x += (aim.x - smooth.x) * follow;
+      smooth.y += (aim.y - smooth.y) * follow;
       draw(now);
-      const settling = Math.abs(target - strength) > 0.002 || (pointer && Math.hypot(pointer.x - smooth.x, pointer.y - smooth.y) > 0.3);
-      if (settling || rings.length) schedule();
+      schedule();
     };
     const schedule = () => {
       if (!raf && visible && !still) raf = requestAnimationFrame(frame);
