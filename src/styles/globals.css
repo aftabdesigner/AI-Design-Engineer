@@ -540,3 +540,8 @@ html[data-theme-switch] * {
     clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 100%) var(--vt-y, 0));
   }
 }
+/* Hero dot grid: soft edges so it reads as a canvas behind the name, not a pattern fill. */
+.dot-field {
+  -webkit-mask-image: radial-gradient(ellipse 75% 80% at 50% 45%, black 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 80% at 50% 45%, black 35%, transparent 100%);
+}
