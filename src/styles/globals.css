@@ -566,3 +566,32 @@ html[data-theme-switch] * {
 .frame-ticks::after {
   right: -5px;
 }
+/* Lead project band: page width with rounded corners at rest, opens to full width as it
+ * scrolls in. Clip-path only, so nothing reflows. */
+.lead-band {
+  clip-path: inset(0 max(var(--page-gutter), calc(50% - var(--page-max) / 2)) round 1.75rem);
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lead-band {
+      animation: lead-open linear both;
+      animation-timeline: view();
+      animation-range: entry 0% contain 0%;
+    }
+    .lead-phones {
+      animation: lead-zoom linear both;
+      animation-timeline: view();
+      animation-range: entry 0% contain 0%;
+    }
+  }
+}
+@keyframes lead-open {
+  to {
+    clip-path: inset(0 0 round 0);
+  }
+}
+@keyframes lead-zoom {
+  from {
+    scale: 0.88;
+  }
+}
