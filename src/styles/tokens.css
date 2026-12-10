@@ -70,6 +70,7 @@
   --fs-hero: clamp(3.5rem, 0.6rem + 9.8vw, 10rem);
   --fs-counter: clamp(2.75rem, 1.4rem + 5.4vw, 5.75rem);
   --dur-slow: 520ms;
+  --c-device: #1c1b17; /* phone bezels in the 3D hero, same in both themes */
 
   --swatch-blue: #1a6cfc; /* Phone Cleaner brand */
   --swatch-ember: #b93d0c; /* the site accent; white text 5.8:1 */
