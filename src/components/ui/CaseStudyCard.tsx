@@ -32,17 +32,18 @@ export function CaseStudyCard({ work, preload = false, headingLevel: Heading = '
           preload={preload}
           className="object-cover transition-transform transition-base group-hover:scale-[1.015]"
         />
-        {/* Decorative: the title link is the real link. The arrow opens into a label on hover/focus. */}
-        <span
+      </CoverFrame>
+      {/* Decorative: the title link is the real link. The arrow opens into a label on hover/focus.
+          Outside the cover frame so it stays put while the image drifts (parallax). */}
+      <span
           aria-hidden="true"
-          className="absolute top-3 right-3 flex h-10 items-center rounded-full bg-fg pr-3 pl-3 text-small font-medium text-bg shadow-sm transition-[padding] transition-base group-hover:pl-4 group-has-[a:focus-visible]:pl-4"
+          className="absolute top-3 right-3 z-10 flex h-10 items-center rounded-full bg-fg pr-3 pl-3 text-small font-medium text-bg shadow-sm transition-[padding] transition-base group-hover:pl-4 group-has-[a:focus-visible]:pl-4"
         >
           <span className="grid grid-cols-[0fr] transition-[grid-template-columns] transition-base group-hover:grid-cols-[1fr] group-has-[a:focus-visible]:grid-cols-[1fr]">
             <span className="overflow-hidden whitespace-nowrap">View case study&nbsp;</span>
           </span>
           <Icon name="arrow-up-right" />
         </span>
-      </CoverFrame>
 
       <div className="mt-4 min-w-0">
         <p className="font-mono text-micro uppercase tracking-wide text-fg-subtle">{meta}</p>
